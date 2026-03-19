@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolitFox | Военно-политический сервер 2000-х</title>
+    
+    <!-- Подключаем шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Наши общие стили -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Дополнительные стили только для главной страницы */
+        .hero-banner {
+            background: linear-gradient(145deg, #152015, #1f3a1f);
+            border: 3px solid #6f9f6f;
+            border-radius: 50px;
+            padding: 50px 60px;
+            margin-bottom: 50px;
+            box-shadow: 0 20px 40px -15px black, inset 0 0 50px rgba(100, 200, 100, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-banner::before {
+            content: "2000s // POLITFOX";
+            position: absolute;
+            bottom: 15px;
+            right: 25px;
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(150, 220, 150, 0.05);
+            font-family: 'Orbitron', sans-serif;
+            white-space: nowrap;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #f0fff0;
+            margin-bottom: 20px;
+            text-shadow: 0 0 25px #8fbf8f;
+        }
+        
+        .hero-text {
+            font-size: 1.3rem;
+            max-width: 70%;
+            color: #c8e0c8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Верхняя полоска -->
+    <div class="top-bar"></div>
+
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="header-logo">
+                <i class="fas fa-fox logo-icon"></i>
+                <div class="logo-text">
+                    <h1>POLITFOX</h1>
+                    <p>ВОЕННО-ПОЛИТИЧЕСКИЙ СЕРВЕР 2000-Х</p>
+                </div>
+            </div>
+            <div class="server-status">
+                <div class="status-dot"></div>
+                <div class="status-text">ГАРНИЗОН <span style="color: #a0ffa0;">ONLINE</span></div>
+                <i class="fas fa-shield-alt" style="color: #d4b87a; font-size: 1.5rem;"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Навигация (Обрати внимание на class="active" у ссылки на главную) -->
+    <div class="nav-bar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="weapons.html"><i class="fas fa-gun"></i> Оружие</a></li>
+                <li><a href="war.html"><i class="fas fa-skull"></i> Войны</a></li>
+                <li><a href="brewery.html"><i class="fas fa-beer"></i> Пивоварение</a></li>
+                <li><a href="industry.html"><i class="fas fa-industry"></i> Промышленность</a></li>
+                <li><a href="mobs.html"><i class="fas fa-paw"></i> Мобы</a></li>
+                <li><a href="sanctions.html"><i class="fas fa-ban"></i> Санкции</a></li>
+                <li><a href="mp3.html"><i class="fas fa-headphones"></i> MP3 плеер</a></li>
+                <li><a href="elections.html"><i class="fas fa-vote-yea"></i> Выборы</a></li>
+                <li><a href="economy.html"><i class="fas fa-coins"></i> Экономика</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Основной контент главной страницы -->
+    <main class="container">
+        <!-- Герой-баннер -->
+        <div class="hero-banner">
+            <h2 class="hero-title">ДОБРО ПОЖАЛОВАТЬ В ПОЛИТИЧЕСКИЙ ЭКШН</h2>
+            <p class="hero-text">Сервер в стиле 2000-х: уникальные мобы, промышленность, санкции, войны и музыка через MP3 плеер!</p>
+        </div>
+
+        <!-- Раздел с краткой информацией -->
+        <h2 class="section-title"><i class="fas fa-star"></i> ОСНОВНЫЕ РАЗДЕЛЫ</h2>
+        
+        <div class="grid-cards">
+            <!-- Карточки ведут на соответствующие страницы -->
+            <div class="card" onclick="window.location.href='weapons.html'">
+                <i class="fas fa-gun card-icon"></i>
+                <h3>ОРУЖИЕ</h3>
+                <p>Современное оружие и вооружение будущего. Характеристики, модели, калибры.</p>
+                <span class="card-tag">50+ моделей</span>
+            </div>
+            
+            <div class="card" onclick="window.location.href='war.html'">
+                <i class="fas fa-skull card-icon"></i>
+                <h3>ВОЙНЫ</h3>
+                <p>Система войн, захват территорий, техника и стратегии.</p>
+                <span class="card-tag">360 сек захват</span>
+            </div>
+            
+            <div class="card" onclick="window.location.href='brewery.html'">
+                <i class="fas fa-beer card-icon"></i>
+                <h3>ПИВОВАРЕНИЕ</h3>
+                <p>Рецепты напитков, бочки, дистилляция.</p>
+                <span class="card-tag">10+ рецептов</span>
+            </div>
+            
+            <div class="card" onclick="window.location.href='industry.html'">
+                <i class="fas fa-industry card-icon"></i>
+                <h3>ПРОМЫШЛЕННОСТЬ</h3>
+                <p>Добыча ресурсов, станки, нефть и газ.</p>
+                <span class="card-tag">12 ресурсов</span>
+            </div>
+            
+            <div class="card" onclick="window.location.href='mobs.html'">
+                <i class="fas fa-paw card-icon"></i>
+                <h3>УНИКАЛЬНЫЕ МОБЫ</h3>
+                <p>Только у нас: ягуары, слоны, бандиты, пираты.</p>
+                <span class="card-tag">20+ видов</span>
+            </div>
+            
+            <div class="card" onclick="window.location.href='sanctions.html'">
+                <i class="fas fa-ban card-icon"></i>
+                <h3>САНКЦИИ</h3>
+                <p>Экономические, ресурсные, транспортные санкции между городами.</p>
+                <span class="card-tag">-50% доход</span>
+            </div>
+            
+            <div class="card" onclick="window.location.href='mp3.html'">
+                <i class="fas fa-headphones card-icon"></i>
+                <h3>MP3 ПЛЕЕР</h3>
+                <p>Слушай музыку по ссылкам прямо в игре!</p>
+                <span class="card-tag">/mp3 url</span>
+            </div>
+            
+            <div class="card" onclick="window.location.href='elections.html'">
+                <i class="fas fa-vote-yea card-icon"></i>
+                <h3>ВЫБОРЫ</h3>
+                <p>Стань мэром города на месяц.</p>
+                <span class="card-tag">30-31 числа</span>
+            </div>
+            
+            <div class="card" onclick="window.location.href='economy.html'">
+                <i class="fas fa-coins card-icon"></i>
+                <h3>ЭКОНОМИКА</h3>
+                <p>Заработок, квесты, боевой пропуск.</p>
+                <span class="card-tag">/quest /bp /seller</span>
+            </div>
+        </div>
+        
+        <!-- Информация о сервере -->
+        <div style="background: #152015; border-radius: 40px; padding: 40px; margin: 50px 0;">
+            <h2 style="color: #d4b87a; margin-bottom: 30px;">О СЕРВЕРЕ</h2>
+            <p style="color: #c0e0c0; font-size: 1.2rem;">PolitFox - уникальный военно-политический сервер с экономикой, выборами, санкциями и промышленностью. Играй в стиле 2000-х, строй города, воюй, развивай технологии и слушай музыку прямо в игре!</p>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>POLITFOX</h4>
+                <ul>
+                    <li><a href="#">О проекте</a></li>
+                    <li><a href="#">Команда</a></li>
+                    <li><a href="#">История сервера</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>РЕСУРСЫ</h4>
+                <ul>
+                    <li><a href="#">Форум</a></li>
+                    <li><a href="#">Discord</a></li>
+                    <li><a href="#">Донат</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>РАЗДЕЛЫ</h4>
+                <ul>
+                    <li><a href="weapons.html">Оружие</a></li>
+                    <li><a href="war.html">Войны</a></li>
+                    <li><a href="brewery.html">Пивоварение</a></li>
+                    <li><a href="industry.html">Промышленность</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>© 2025 PolitFox | Военно-политический сервер 2000-х</p>
+        </div>
+    </footer>
+
+    <!-- Кнопка "Наверх" -->
+    <div class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+</body>
+</html>

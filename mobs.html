@@ -1,0 +1,758 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolitFox | Уникальные мобы</title>
+    
+    <!-- Подключаем шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Общие стили -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .mobs-header {
+            background: linear-gradient(145deg, #2a3a2a, #1a4a1a);
+            border: 4px solid #d4b87a;
+            border-radius: 50px;
+            padding: 50px;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mobs-header::before {
+            content: "🐾🐾🐾";
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 5rem;
+            opacity: 0.1;
+        }
+        
+        .region-tabs {
+            display: flex;
+            gap: 15px;
+            margin: 40px 0 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .region-tab {
+            background: #1a2f1a;
+            border: 2px solid #5f8f5f;
+            color: #d0f0d0;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .region-tab i {
+            color: #d4b87a;
+        }
+        
+        .region-tab:hover, .region-tab.active {
+            background: #2f5f2f;
+            border-color: #d4b87a;
+            transform: translateY(-3px);
+        }
+        
+        .region-content {
+            display: none;
+        }
+        
+        .region-content.active {
+            display: block;
+        }
+        
+        .mobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .mob-card {
+            background: #1a2a1a;
+            border: 3px solid #5f8f5f;
+            border-radius: 40px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mob-card:hover {
+            transform: translateY(-15px);
+            border-color: #d4b87a;
+            box-shadow: 0 15px 40px rgba(100, 200, 100, 0.3);
+        }
+        
+        .mob-card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(180deg, #d4b87a, #5f8f5f);
+        }
+        
+        .mob-icon {
+            font-size: 5rem;
+            color: #d4b87a;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 15px #2f5f2f);
+        }
+        
+        .mob-name {
+            font-size: 2rem;
+            color: #d4b87a;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        
+        .mob-region {
+            display: inline-block;
+            background: #2f5f2f;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: #d4b87a;
+            font-size: 0.9rem;
+            margin: 10px 0;
+            border: 2px solid #d4b87a;
+        }
+        
+        .mob-desc {
+            color: #c0e0c0;
+            margin: 15px 0;
+        }
+        
+        .mob-drops {
+            background: #0f1f0f;
+            border-radius: 30px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .drop-item {
+            display: inline-block;
+            background: #1f3f1f;
+            padding: 5px 15px;
+            border-radius: 30px;
+            margin: 3px;
+            font-size: 0.9rem;
+        }
+        
+        .region-badge {
+            background: #2a4a2a;
+            border: 3px solid #d4b87a;
+            border-radius: 40px;
+            padding: 20px;
+            margin: 30px 0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .region-icon {
+            font-size: 4rem;
+        }
+        
+        .hostile {
+            border-left: 8px solid #b34a4a;
+        }
+        
+        .hostile .mob-name {
+            color: #ff8a8a;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar"></div>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="header-logo">
+                <i class="fas fa-fox logo-icon"></i>
+                <div class="logo-text">
+                    <h1>POLITFOX</h1>
+                    <p>ВОЕННО-ПОЛИТИЧЕСКИЙ СЕРВЕР 2000-Х</p>
+                </div>
+            </div>
+            <div class="server-status">
+                <div class="status-dot"></div>
+                <div class="status-text">ГАРНИЗОН <span style="color: #a0ffa0;">ONLINE</span></div>
+                <i class="fas fa-shield-alt" style="color: #d4b87a; font-size: 1.5rem;"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="nav-bar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="weapons.html"><i class="fas fa-gun"></i> Оружие</a></li>
+                <li><a href="war.html"><i class="fas fa-skull"></i> Войны</a></li>
+                <li><a href="brewery.html"><i class="fas fa-beer"></i> Пивоварение</a></li>
+                <li><a href="industry.html"><i class="fas fa-industry"></i> Промышленность</a></li>
+                <li><a href="mobs.html" class="active"><i class="fas fa-paw"></i> Мобы</a></li>
+                <li><a href="sanctions.html"><i class="fas fa-ban"></i> Санкции</a></li>
+                <li><a href="mp3.html"><i class="fas fa-headphones"></i> MP3 плеер</a></li>
+                <li><a href="elections.html"><i class="fas fa-vote-yea"></i> Выборы</a></li>
+                <li><a href="economy.html"><i class="fas fa-coins"></i> Экономика</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- Заголовок -->
+        <div class="mobs-header">
+            <h1 style="font-size: 3.5rem; color: #d4b87a; margin-bottom: 20px;">🦁 УНИКАЛЬНЫЕ МОБЫ</h1>
+            <p style="color: #c0e0c0; font-size: 1.3rem;">Только на PolitFox! 30+ видов животных, птиц и враждебных существ. Каждый регион имеет свою уникальную фауну.</p>
+        </div>
+
+        <!-- Вкладки по регионам -->
+        <div class="region-tabs">
+            <div class="region-tab active" onclick="showRegion('birds')">
+                <i class="fas fa-dove"></i> ПТИЦЫ
+            </div>
+            <div class="region-tab" onclick="showRegion('predators')">
+                <i class="fas fa-cat"></i> ХИЩНИКИ
+            </div>
+            <div class="region-tab" onclick="showRegion('africa')">
+                <i class="fas fa-elephant"></i> АФРИКА
+            </div>
+            <div class="region-tab" onclick="showRegion('monkeys')">
+                <i class="fas fa-monkey"></i> ОБЕЗЬЯНЫ
+            </div>
+            <div class="region-tab" onclick="showRegion('farm')">
+                <i class="fas fa-pig"></i> ЖИВОТНЫЕ
+            </div>
+            <div class="region-tab" onclick="showRegion('hostile')">
+                <i class="fas fa-skull"></i> ВРАЖДЕБНЫЕ
+            </div>
+        </div>
+
+        <!-- ПТИЦЫ -->
+        <div id="birds" class="region-content active">
+            <div class="region-badge">
+                <div class="region-icon">🦢</div>
+                <div>
+                    <h2 style="color: #d4b87a;">ПТИЦЫ ЛЕСОВ И ВОДОЁМОВ</h2>
+                    <p>Встречаются в лесах, около озёр и на фермах</p>
+                </div>
+            </div>
+            
+            <div class="mobs-grid">
+                <!-- Фазан -->
+                <div class="mob-card">
+                    <div class="mob-icon">🦃</div>
+                    <div class="mob-name">ФАЗАН</div>
+                    <div class="mob-region">Леса</div>
+                    <div class="mob-desc">Крупная лесная птица с красивым оперением. Пугается и убегает при приближении.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🍗 Мясо фазана</span>
+                        <span class="drop-item">🪶 Перья (3-5)</span>
+                    </div>
+                </div>
+                
+                <!-- Индюк -->
+                <div class="mob-card">
+                    <div class="mob-icon">🦃</div>
+                    <div class="mob-name">ИНДЮК</div>
+                    <div class="mob-region">Фермы</div>
+                    <div class="mob-desc">Домашняя птица. Разводится на фермах. Даёт много мяса.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🍗 Мясо индейки</span>
+                        <span class="drop-item">🪶 Перья (10-15)</span>
+                    </div>
+                </div>
+                
+                <!-- Гусь -->
+                <div class="mob-card">
+                    <div class="mob-icon">🦢</div>
+                    <div class="mob-name">ГУСЬ</div>
+                    <div class="mob-region">Озёра</div>
+                    <div class="mob-desc">Агрессивный! Если подойти близко к гнезду - атакует стаей. Щиплется больно.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🍗 Мясо гуся</span>
+                        <span class="drop-item">🪶 Пух (броня)</span>
+                    </div>
+                </div>
+                
+                <!-- Утка -->
+                <div class="mob-card">
+                    <div class="mob-icon">🦆</div>
+                    <div class="mob-name">УТКА</div>
+                    <div class="mob-region">Реки, пруды</div>
+                    <div class="mob-desc">Мирная водоплавающая птица. Плавает в водоёмах.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🍗 Мясо утки</span>
+                        <span class="drop-item">🪶 Перья</span>
+                    </div>
+                </div>
+                
+                <!-- Глухарь -->
+                <div class="mob-card">
+                    <div class="mob-icon">🦤</div>
+                    <div class="mob-name">ГЛУХАРЬ</div>
+                    <div class="mob-region">Тайга</div>
+                    <div class="mob-desc">Крупная северная птица. Токует весной, в это время не слышит опасности.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🍗 Мясо</span>
+                        <span class="drop-item">🪶 Перья</span>
+                    </div>
+                </div>
+                
+                <!-- Лебедь -->
+                <div class="mob-card">
+                    <div class="mob-icon">🦢</div>
+                    <div class="mob-name">ЛЕБЕДЬ</div>
+                    <div class="mob-region">Озёра</div>
+                    <div class="mob-desc">Красивая, но агрессивная птица. Защищает территорию.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🍗 Мясо</span>
+                        <span class="drop-item">🤍 Лебяжий пух</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ХИЩНИКИ -->
+        <div id="predators" class="region-content">
+            <div class="region-badge">
+                <div class="region-icon">🐆</div>
+                <div>
+                    <h2 style="color: #d4b87a;">ХИЩНИКИ РАЗНЫХ РЕГИОНОВ</h2>
+                    <p>Опасные животные, атакуют игроков. Будь осторожен!</p>
+                </div>
+            </div>
+            
+            <div class="mobs-grid">
+                <!-- Ягуар -->
+                <div class="mob-card hostile">
+                    <div class="mob-icon">🐆</div>
+                    <div class="mob-name">ЯГУАР</div>
+                    <div class="mob-region">Джунгли (Южная Америка)</div>
+                    <div class="mob-desc">Крупный пятнистый хищник. Отличный охотник, нападает из засады. Шкура ценится.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🐾 Шкура ягуара</span>
+                        <span class="drop-item">🦷 Клыки</span>
+                    </div>
+                </div>
+                
+                <!-- Рысь -->
+                <div class="mob-card hostile">
+                    <div class="mob-icon">🐱</div>
+                    <div class="mob-name">РЫСЬ</div>
+                    <div class="mob-region">Тайга, северные леса</div>
+                    <div class="mob-desc">Скрытный хищник с кисточками на ушах. Отлично лазает по деревьям. Шкура даёт бонус к скорости.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🐾 Шкура рыси</span>
+                        <span class="drop-item">👣 Кисточки</span>
+                    </div>
+                </div>
+                
+                <!-- Гепард -->
+                <div class="mob-card hostile">
+                    <div class="mob-icon">🐆</div>
+                    <div class="mob-name">ГЕПАРД</div>
+                    <div class="mob-region">Саванна (Африка)</div>
+                    <div class="mob-desc">Самый быстрый моб в игре! Скорость бега +300%. Убежать невозможно, только драться.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🐾 Пятнистая шкура</span>
+                        <span class="drop-item">⚡ Коготь скорости</span>
+                    </div>
+                </div>
+                
+                <!-- Леопард -->
+                <div class="mob-card hostile">
+                    <div class="mob-icon">🐆</div>
+                    <div class="mob-name">ЛЕОПАРД</div>
+                    <div class="mob-region">Африка, Азия</div>
+                    <div class="mob-desc">Ловкий хищник, часто тащит добычу на деревья.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🐾 Шкура</span>
+                    </div>
+                </div>
+                
+                <!-- Пума -->
+                <div class="mob-card hostile">
+                    <div class="mob-icon">🐱</div>
+                    <div class="mob-name">ПУМА</div>
+                    <div class="mob-region">Горы</div>
+                    <div class="mob-desc">Горный лев. Обитает в скалистой местности.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🐾 Шкура</span>
+                    </div>
+                </div>
+                
+                <!-- Волк (редкий) -->
+                <div class="mob-card hostile">
+                    <div class="mob-icon">🐺</div>
+                    <div class="mob-name">ЛЕСНОЙ ВОЛК</div>
+                    <div class="mob-region">Любой лес</div>
+                    <div class="mob-desc">Охотится стаями. Если видишь одного - рядом ещё 3-4.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🐾 Волчья шкура</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- АФРИКА -->
+        <div id="africa" class="region-content">
+            <div class="region-badge">
+                <div class="region-icon">🦒</div>
+                <div>
+                    <h2 style="color: #d4b87a;">АФРИКАНСКАЯ САВАННА</h2>
+                    <p>Экзотические животные, редкие и ценные</p>
+                </div>
+            </div>
+            
+            <div class="mobs-grid">
+                <!-- Слон -->
+                <div class="mob-card">
+                    <div class="mob-icon">🐘</div>
+                    <div class="mob-name">СЛОН</div>
+                    <div class="mob-region">Саванна</div>
+                    <div class="mob-desc">Огромное животное. 200 HP. Мирный, но если разозлить - затопчет. Можно приручить?</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🐘 Слоновая кость</span>
+                        <span class="drop-item">🦷 Бивни</span>
+                    </div>
+                </div>
+                
+                <!-- Жираф -->
+                <div class="mob-card">
+                    <div class="mob-icon">🦒</div>
+                    <div class="mob-name">ЖИРАФ</div>
+                    <div class="mob-region">Саванна</div>
+                    <div class="mob-desc">Самое высокое животное. Объедает листья с верхних веток. Мирный.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🦒 Пятнистая шкура</span>
+                        <span class="drop-item">🍖 Мясо</span>
+                    </div>
+                </div>
+                
+                <!-- Зебра -->
+                <div class="mob-card">
+                    <div class="mob-icon">🦓</div>
+                    <div class="mob-name">ЗЕБРА</div>
+                    <div class="mob-region">Саванна</div>
+                    <div class="mob-desc">Полосатая лошадь. Быстро бегает.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🦓 Полосатая шкура</span>
+                    </div>
+                </div>
+                
+                <!-- Носорог -->
+                <div class="mob-card hostile">
+                    <div class="mob-icon">🦏</div>
+                    <div class="mob-name">НОСОРОГ</div>
+                    <div class="mob-region">Саванна</div>
+                    <div class="mob-desc">Агрессивный, плохое зрение, но отличный слух. Атакует всё, что движется.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🦏 Рог носорога</span>
+                        <span class="drop-item">🛡️ Толстая шкура</span>
+                    </div>
+                </div>
+                
+                <!-- Бегемот -->
+                <div class="mob-card hostile">
+                    <div class="mob-icon">🦛</div>
+                    <div class="mob-name">БЕГЕМОТ</div>
+                    <div class="mob-region">Реки</div>
+                    <div class="mob-desc">Опасный! Большую часть времени в воде, но на суше тоже быстр. 150 HP.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🦷 Клыки</span>
+                        <span class="drop-item">🛡️ Шкура</span>
+                    </div>
+                </div>
+                
+                <!-- Страус -->
+                <div class="mob-card">
+                    <div class="mob-icon">🦩</div>
+                    <div class="mob-name">СТРАУС</div>
+                    <div class="mob-region">Саванна</div>
+                    <div class="mob-desc">Большая нелетающая птица. Быстро бегает, бьёт ногой.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🪶 Страусиные перья</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ОБЕЗЬЯНЫ -->
+        <div id="monkeys" class="region-content">
+            <div class="region-badge">
+                <div class="region-icon">🐒</div>
+                <div>
+                    <h2 style="color: #d4b87a;">ОБЕЗЬЯНЫ ДЖУНГЛЕЙ</h2>
+                    <p>Умные приматы, некоторые опасны</p>
+                </div>
+            </div>
+            
+            <div class="mobs-grid">
+                <!-- Шимпанзе -->
+                <div class="mob-card hostile">
+                    <div class="mob-icon">🐒</div>
+                    <div class="mob-name">ШИМПАНЗЕ</div>
+                    <div class="mob-region">Джунгли</div>
+                    <div class="mob-desc">Умный, агрессивный. Может кидаться бананами и палками. Живёт группами.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🍌 Бананы</span>
+                    </div>
+                </div>
+                
+                <!-- Орангутан -->
+                <div class="mob-card">
+                    <div class="mob-icon">🦧</div>
+                    <div class="mob-name">ОРАНГУТАН</div>
+                    <div class="mob-region">Джунгли (редкий спавн)</div>
+                    <div class="mob-desc">Рыжая обезьяна. Очень умный - может открывать двери и сундуки! Мирный.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🍌 Бананы</span>
+                    </div>
+                </div>
+                
+                <!-- Горилла -->
+                <div class="mob-card hostile">
+                    <div class="mob-icon">🦍</div>
+                    <div class="mob-name">ГОРИЛЛА</div>
+                    <div class="mob-region">Джунгли (редко)</div>
+                    <div class="mob-desc">Огромный самец. Бьёт себя в грудь перед атакой. Очень сильный! 100 HP.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🦍 Шкура гориллы</span>
+                    </div>
+                </div>
+                
+                <!-- Мартышка -->
+                <div class="mob-card">
+                    <div class="mob-icon">🐒</div>
+                    <div class="mob-name">МАРТЫШКА</div>
+                    <div class="mob-region">Джунгли</div>
+                    <div class="mob-desc">Маленькая, любопытная. Может украсть еду из руки!</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🐒 Хвост</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЖИВОТНЫЕ -->
+        <div id="farm" class="region-content">
+            <div class="region-badge">
+                <div class="region-icon">🐄</div>
+                <div>
+                    <h2 style="color: #d4b87a;">ФЕРМЕРСКИЕ И РЕДКИЕ ЖИВОТНЫЕ</h2>
+                    <p>Уникальные расцветки и свойства</p>
+                </div>
+            </div>
+            
+            <div class="mobs-grid">
+                <!-- Радужная свинья -->
+                <div class="mob-card">
+                    <div class="mob-icon">🐷🌈</div>
+                    <div class="mob-name">РАДУЖНАЯ СВИНЬЯ</div>
+                    <div class="mob-region">Ивентовая зона</div>
+                    <div class="mob-desc">Уникальная свинья с разноцветной шкурой. Даёт радужную кожу для крафта.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🌈 Радужная кожа</span>
+                    </div>
+                </div>
+                
+                <!-- Пёстрая корова -->
+                <div class="mob-card">
+                    <div class="mob-icon">🐄🎨</div>
+                    <div class="mob-name">ПЁСТРАЯ КОРОВА</div>
+                    <div class="mob-region">Редкий спавн</div>
+                    <div class="mob-desc">Корова необычного окраса. Даёт разноцветное молоко.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🥛 Радужное молоко</span>
+                    </div>
+                </div>
+                
+                <!-- Мышь -->
+                <div class="mob-card">
+                    <div class="mob-icon">🐭</div>
+                    <div class="mob-name">МЫШЬ</div>
+                    <div class="mob-region">Подвалы, склады</div>
+                    <div class="mob-desc">Маленький грызун. Появляется в домах и на складах. Быстро бегает.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🧀 Сыр?</span>
+                    </div>
+                </div>
+                
+                <!-- Крыса -->
+                <div class="mob-card">
+                    <div class="mob-icon">🐀</div>
+                    <div class="mob-name">КРЫСА</div>
+                    <div class="mob-region">Канализация</div>
+                    <div class="mob-desc">Крупнее мыши. Может быть переносчиком болезней.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🐀 Крысиный хвост</span>
+                    </div>
+                </div>
+                
+                <!-- Лама -->
+                <div class="mob-card">
+                    <div class="mob-icon">🦙</div>
+                    <div class="mob-name">ЛАМА</div>
+                    <div class="mob-region">Горы</div>
+                    <div class="mob-desc">Плюётся! Если разозлить - плюнет слюной, замедляя игрока.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🦙 Шерсть ламы</span>
+                    </div>
+                </div>
+                
+                <!-- Альпака -->
+                <div class="mob-card">
+                    <div class="mob-icon">🦙</div>
+                    <div class="mob-name">АЛЬПАКА</div>
+                    <div class="mob-region">Горы</div>
+                    <div class="mob-desc">Мирная, даёт мягкую шерсть.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🧶 Шерсть</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВРАЖДЕБНЫЕ -->
+        <div id="hostile" class="region-content">
+            <div class="region-badge">
+                <div class="region-icon">💀</div>
+                <div>
+                    <h2 style="color: #d4b87a;">ВРАЖДЕБНЫЕ СУЩЕСТВА</h2>
+                    <p>Бандиты, пираты и другие опасные персонажи</p>
+                </div>
+            </div>
+            
+            <div class="mobs-grid">
+                <!-- Бандит -->
+                <div class="mob-card hostile">
+                    <div class="mob-icon">🔫</div>
+                    <div class="mob-name">БАНДИТ</div>
+                    <div class="mob-region">Трущобы, пустоши</div>
+                    <div class="mob-desc">Вооружён пистолетом. Грабит игроков и нападает на торговцев. 50 HP.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">💰 Монеты</span>
+                        <span class="drop-item">🔫 Пистолет</span>
+                    </div>
+                </div>
+                
+                <!-- Пират -->
+                <div class="mob-card hostile">
+                    <div class="mob-icon">🏴‍☠️</div>
+                    <div class="mob-name">ПИРАТ</div>
+                    <div class="mob-region">Океан, пляжи</div>
+                    <div class="mob-desc">Нападает на корабли. Вооружён саблей и пистолетом. Может быть на корабле.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">💰 Золотые монеты</span>
+                        <span class="drop-item">⚔️ Сабля</span>
+                    </div>
+                </div>
+                
+                <!-- Контрабандист -->
+                <div class="mob-card hostile">
+                    <div class="mob-icon">📦</div>
+                    <div class="mob-name">КОНТРАБАНДИСТ</div>
+                    <div class="mob-region">Границы</div>
+                    <div class="mob-desc">Перевозит запрещённые товары. При себе имеет редкие ресурсы.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">📦 Контрабанда</span>
+                    </div>
+                </div>
+                
+                <!-- Наёмник -->
+                <div class="mob-card hostile">
+                    <div class="mob-icon">💂</div>
+                    <div class="mob-name">НАЁМНИК</div>
+                    <div class="mob-region">Военные базы</div>
+                    <div class="mob-desc">Профессиональный солдат. Хорошая броня и оружие. 80 HP.</div>
+                    <div class="mob-drops">
+                        <span class="drop-item">🛡️ Броня</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Сноска -->
+        <div style="background: #1a2a1a; border-radius: 30px; padding: 30px; margin: 40px 0; text-align: center;">
+            <h3 style="color: #d4b87a;"><i class="fas fa-star"></i> ТОЛЬКО НА POLITFOX</h3>
+            <p style="color: #c0e0c0;">Эти мобы не встречаются больше ни на одном сервере! Каждый регион имеет свою уникальную фауну. Исследуй мир, охоться, собирай редкие трофеи.</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>POLITFOX</h4>
+                <ul>
+                    <li><a href="#">О проекте</a></li>
+                    <li><a href="#">Команда</a></li>
+                    <li><a href="#">История сервера</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>РЕСУРСЫ</h4>
+                <ul>
+                    <li><a href="#">Форум</a></li>
+                    <li><a href="#">Discord</a></li>
+                    <li><a href="#">Донат</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>ФАУНА</h4>
+                <ul>
+                    <li><a href="#">Птицы</a></li>
+                    <li><a href="#">Хищники</a></li>
+                    <li><a href="#">Африка</a></li>
+                    <li><a href="#">Бандиты</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>© 2025 PolitFox | Уникальные мобы только у нас!</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        function showRegion(region) {
+            document.querySelectorAll('.region-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            event.target.classList.contains('region-tab') 
+                ? event.target.classList.add('active')
+                : event.target.parentElement.classList.add('active');
+            
+            document.querySelectorAll('.region-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.getElementById(region).classList.add('active');
+        }
+    </script>
+</body>
+</html>

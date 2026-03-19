@@ -1,0 +1,626 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolitFox | Система войн</title>
+    
+    <!-- Подключаем шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Общие стили -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Стили для страницы войн */
+        .war-header {
+            background: linear-gradient(145deg, #1a2a1a, #0f1f0f);
+            border: 4px solid #8b5a2b;
+            border-radius: 40px;
+            padding: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .war-header h1 {
+            font-size: 3.5rem;
+            color: #d4b87a;
+            text-shadow: 0 0 30px #d4b87a;
+            margin-bottom: 20px;
+        }
+        
+        .war-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .stat-block {
+            background: #1a2f1a;
+            border: 3px solid #5f8f5f;
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            color: #d4b87a;
+            font-weight: 900;
+        }
+        
+        .war-tabs {
+            display: flex;
+            gap: 15px;
+            margin: 40px 0 30px;
+            flex-wrap: wrap;
+            border-bottom: 3px solid #5f8f5f;
+            padding-bottom: 15px;
+        }
+        
+        .war-tab {
+            background: #1a2f1a;
+            border: 2px solid #5f8f5f;
+            color: #d0f0d0;
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .war-tab i {
+            color: #d4b87a;
+        }
+        
+        .war-tab:hover, .war-tab.active {
+            background: #2f5f2f;
+            border-color: #d4b87a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px #2f5f2f;
+        }
+        
+        .war-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        
+        .war-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .war-card {
+            background: #152015;
+            border: 3px solid #5f8f5f;
+            border-radius: 30px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        
+        .war-card h3 {
+            color: #d4b87a;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #5f8f5f;
+            padding-bottom: 10px;
+        }
+        
+        .war-card ul {
+            list-style: none;
+        }
+        
+        .war-card li {
+            padding: 12px 0;
+            border-bottom: 1px solid #2f4f2f;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #c0e0c0;
+        }
+        
+        .war-card li i {
+            color: #d4b87a;
+            width: 25px;
+        }
+        
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 20px 0;
+        }
+        
+        .vehicle-card {
+            background: #1a2a1a;
+            border: 3px solid #6f8f6f;
+            border-radius: 25px;
+            padding: 25px;
+            transition: 0.2s;
+        }
+        
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+            border-color: #d4b87a;
+            box-shadow: 0 10px 20px -5px #2f5f2f;
+        }
+        
+        .vehicle-icon {
+            font-size: 4rem;
+            color: #d4b87a;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .vehicle-name {
+            font-size: 1.8rem;
+            color: #d0f0d0;
+            margin-bottom: 10px;
+        }
+        
+        .vehicle-stats {
+            background: #0f1f0f;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            color: #c0e0c0;
+        }
+        
+        .stat-bar {
+            height: 8px;
+            background: #1e2e1e;
+            border-radius: 10px;
+            margin: 5px 0;
+        }
+        
+        .stat-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8fbf8f, #d4b87a);
+            border-radius: 10px;
+        }
+        
+        .fortification-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .fort-card {
+            background: #1a2a1a;
+            border: 3px solid #8b5a2b;
+            border-radius: 25px;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .fort-icon {
+            font-size: 3.5rem;
+            color: #d4b87a;
+            margin-bottom: 15px;
+        }
+        
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+        
+        .strategy-card {
+            background: #1a2a1a;
+            border: 3px solid #5f8f5f;
+            border-radius: 25px;
+            padding: 30px;
+        }
+        
+        .strategy-card h4 {
+            color: #d4b87a;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #2f5f2f;
+            padding: 5px 15px;
+            border-radius: 30px;
+            color: #d4b87a;
+            font-size: 0.9rem;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar"></div>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="header-logo">
+                <i class="fas fa-fox logo-icon"></i>
+                <div class="logo-text">
+                    <h1>POLITFOX</h1>
+                    <p>ВОЕННО-ПОЛИТИЧЕСКИЙ СЕРВЕР 2000-Х</p>
+                </div>
+            </div>
+            <div class="server-status">
+                <div class="status-dot"></div>
+                <div class="status-text">ГАРНИЗОН <span style="color: #a0ffa0;">ONLINE</span></div>
+                <i class="fas fa-shield-alt" style="color: #d4b87a; font-size: 1.5rem;"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="nav-bar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="weapons.html"><i class="fas fa-gun"></i> Оружие</a></li>
+                <li><a href="war.html" class="active"><i class="fas fa-skull"></i> Войны</a></li>
+                <li><a href="brewery.html"><i class="fas fa-beer"></i> Пивоварение</a></li>
+                <li><a href="industry.html"><i class="fas fa-industry"></i> Промышленность</a></li>
+                <li><a href="mobs.html"><i class="fas fa-paw"></i> Мобы</a></li>
+                <li><a href="sanctions.html"><i class="fas fa-ban"></i> Санкции</a></li>
+                <li><a href="mp3.html"><i class="fas fa-headphones"></i> MP3 плеер</a></li>
+                <li><a href="elections.html"><i class="fas fa-vote-yea"></i> Выборы</a></li>
+                <li><a href="economy.html"><i class="fas fa-coins"></i> Экономика</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- Заголовок -->
+        <div class="war-header">
+            <h1><i class="fas fa-skull"></i> СИСТЕМА ВОЙН</h1>
+            <p style="color: #c0e0c0; font-size: 1.3rem;">Захватывай территории, строй укрепления, используй технику и побеждай!</p>
+        </div>
+        
+        <!-- Статистика -->
+        <div class="war-stats">
+            <div class="stat-block">
+                <div class="stat-number">360</div>
+                <div style="color: #d4b87a;">секунд захвата флага</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-number">16x16</div>
+                <div style="color: #d4b87a;">блоков в чанке</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-number">7</div>
+                <div style="color: #d4b87a;">типов техники</div>
+            </div>
+        </div>
+
+        <!-- Вкладки -->
+        <div class="war-tabs">
+            <div class="war-tab active" onclick="showWarTab('mechanics')">
+                <i class="fas fa-gear"></i> МЕХАНИКА
+            </div>
+            <div class="war-tab" onclick="showWarTab('fortification')">
+                <i class="fas fa-shield-halved"></i> УКРЕПЛЕНИЯ
+            </div>
+            <div class="war-tab" onclick="showWarTab('vehicles')">
+                <i class="fas fa-tank"></i> ТЕХНИКА
+            </div>
+            <div class="war-tab" onclick="showWarTab('strategy')">
+                <i class="fas fa-chess-board"></i> СТРАТЕГИИ
+            </div>
+            <div class="war-tab" onclick="showWarTab('armor')">
+                <i class="fas fa-vest"></i> БРОНЯ
+            </div>
+        </div>
+
+        <!-- МЕХАНИКА -->
+        <div id="mechanics" class="war-content active">
+            <div class="war-card">
+                <h3><i class="fas fa-flag"></i> ЗАХВАТ ТЕРРИТОРИИ</h3>
+                <ul>
+                    <li><i class="fas fa-clock"></i> Установка флага - 10 секунд</li>
+                    <li><i class="fas fa-hourglass-half"></i> Удержание флага - 360 секунд (6 минут)</li>
+                    <li><i class="fas fa-cube"></i> Захват чанка (16x16 блоков) происходит автоматически после удержания</li>
+                    <li><i class="fas fa-city"></i> Капитуляция города - при захвате центрального чанка</li>
+                    <li><i class="fas fa-users"></i> Чем больше игроков у флага, тем быстрее захват</li>
+                </ul>
+            </div>
+            
+            <div class="war-card">
+                <h3><i class="fas fa-gun"></i> ОГРАНИЧЕНИЯ ПО ОРУЖИЮ</h3>
+                <ul>
+                    <li><i class="fas fa-flask"></i> Доступно только оружие из ветки <a href="weapons.html" style="color: #d4b87a;">НИОКР</a></li>
+                    <li><i class="fas fa-ban"></i> Запрещено использовать неисследованное оружие</li>
+                    <li><i class="fas fa-radiation"></i> Ядерное оружие - только после 4 стадий подтверждения</li>
+                    <li><i class="fas fa-skull"></i> Военные преступления - трибунал</li>
+                </ul>
+            </div>
+            
+            <div class="war-card">
+                <h3><i class="fas fa-timeline"></i> ЭТАПЫ ВОЙНЫ</h3>
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 20px;">
+                    <div style="background: #1f3f1f; padding: 15px; border-radius: 20px; text-align: center;">
+                        <span class="badge">1</span>
+                        <h4 style="color: #d4b87a;">Объявление</h4>
+                        <p>24 часа до начала</p>
+                    </div>
+                    <div style="background: #1f3f1f; padding: 15px; border-radius: 20px; text-align: center;">
+                        <span class="badge">2</span>
+                        <h4 style="color: #d4b87a;">Мобилизация</h4>
+                        <p>12 часов сбора</p>
+                    </div>
+                    <div style="background: #1f3f1f; padding: 15px; border-radius: 20px; text-align: center;">
+                        <span class="badge">3</span>
+                        <h4 style="color: #d4b87a;">Активная фаза</h4>
+                        <p>48 часов боёв</p>
+                    </div>
+                    <div style="background: #1f3f1f; padding: 15px; border-radius: 20px; text-align: center;">
+                        <span class="badge">4</span>
+                        <h4 style="color: #d4b87a;">Перемирие</h4>
+                        <p>72 часа</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- УКРЕПЛЕНИЯ -->
+        <div id="fortification" class="war-content">
+            <div class="war-card">
+                <h3><i class="fas fa-cubes"></i> ПОЛЕВЫЕ УКРЕПЛЕНИЯ</h3>
+                
+                <div class="fortification-grid">
+                    <div class="fort-card">
+                        <i class="fas fa-cubes fort-icon"></i>
+                        <h4>Мешки с песком</h4>
+                        <p>4 шт. на блок</p>
+                        <p>Защита: +20%</p>
+                        <div class="stat-bar"><div class="stat-bar-fill" style="width:20%"></div></div>
+                    </div>
+                    
+                    <div class="fort-card">
+                        <i class="fas fa-mountain fort-icon"></i>
+                        <h4>Окопы</h4>
+                        <p>Глубина 2 блока</p>
+                        <p>Защита: +40%</p>
+                        <div class="stat-bar"><div class="stat-bar-fill" style="width:40%"></div></div>
+                    </div>
+                    
+                    <div class="fort-card">
+                        <i class="fas fa-bunker fort-icon"></i>
+                        <h4>Бункеры</h4>
+                        <p>Обсидиан + железо</p>
+                        <p>Защита: +70%</p>
+                        <div class="stat-bar"><div class="stat-bar-fill" style="width:70%"></div></div>
+                    </div>
+                </div>
+                
+                <div style="background: #0f1f0f; border-radius: 20px; padding: 20px; margin-top: 30px;">
+                    <h4 style="color: #d4b87a;">Правила строительства:</h4>
+                    <ul>
+                        <li>Нельзя строить на вражеской территории</li>
+                        <li>Окопы копаются лопатой</li>
+                        <li>Мешки с песком крафтятся из шерсти и песка</li>
+                        <li>Бункеры требуют разрешения мэра</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ТЕХНИКА -->
+        <div id="vehicles" class="war-content">
+            <div class="war-card">
+                <h3><i class="fas fa-tank"></i> ВОЕННАЯ ТЕХНИКА</h3>
+                
+                <div class="vehicle-grid">
+                    <!-- БМП-3 -->
+                    <div class="vehicle-card">
+                        <div class="vehicle-icon">🚜</div>
+                        <div class="vehicle-name">БМП-3</div>
+                        <p>Боевая машина пехоты</p>
+                        <div class="vehicle-stats">
+                            <div class="stat-row"><span>Броня</span><span>65%</span></div>
+                            <div class="stat-bar"><div class="stat-bar-fill" style="width:65%"></div></div>
+                            <div class="stat-row"><span>Скорость</span><span>70 км/ч</span></div>
+                            <div class="stat-bar"><div class="stat-bar-fill" style="width:70%"></div></div>
+                            <div class="stat-row"><span>Вооружение</span><span>100мм пушка</span></div>
+                        </div>
+                    </div>
+                    
+                    <!-- БТР-82 -->
+                    <div class="vehicle-card">
+                        <div class="vehicle-icon">🚛</div>
+                        <div class="vehicle-name">БТР-82</div>
+                        <p>Бронетранспортер</p>
+                        <div class="vehicle-stats">
+                            <div class="stat-row"><span>Броня</span><span>45%</span></div>
+                            <div class="stat-bar"><div class="stat-bar-fill" style="width:45%"></div></div>
+                            <div class="stat-row"><span>Скорость</span><span>80 км/ч</span></div>
+                            <div class="stat-bar"><div class="stat-bar-fill" style="width:80%"></div></div>
+                            <div class="stat-row"><span>Десант</span><span>10 чел.</span></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Т-90 -->
+                    <div class="vehicle-card">
+                        <div class="vehicle-icon">🚂</div>
+                        <div class="vehicle-name">Т-90</div>
+                        <p>Основной танк</p>
+                        <div class="vehicle-stats">
+                            <div class="stat-row"><span>Броня</span><span>85%</span></div>
+                            <div class="stat-bar"><div class="stat-bar-fill" style="width:85%"></div></div>
+                            <div class="stat-row"><span>Скорость</span><span>60 км/ч</span></div>
+                            <div class="stat-bar"><div class="stat-bar-fill" style="width:60%"></div></div>
+                            <div class="stat-row"><span>Пушка</span><span>125мм</span></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Су-25 -->
+                    <div class="vehicle-card">
+                        <div class="vehicle-icon">✈️</div>
+                        <div class="vehicle-name">Су-25</div>
+                        <p>Штурмовик</p>
+                        <div class="vehicle-stats">
+                            <div class="stat-row"><span>Маневр.</span><span>70%</span></div>
+                            <div class="stat-bar"><div class="stat-bar-fill" style="width:70%"></div></div>
+                            <div class="stat-row"><span>Бомбы</span><span>8 шт.</span></div>
+                            <div class="stat-bar"><div class="stat-bar-fill" style="width:80%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- СТРАТЕГИИ -->
+        <div id="strategy" class="war-content">
+            <div class="war-card">
+                <h3><i class="fas fa-chess-board"></i> ВЫБОР СТРАТЕГИИ</h3>
+                
+                <div class="strategy-grid">
+                    <div class="strategy-card">
+                        <i class="fas fa-bolt" style="font-size: 3rem; color: #d4b87a;"></i>
+                        <h4>Блицкриг</h4>
+                        <p>Быстрая атака, минимум укреплений, максимум мобильности. Используй лёгкую технику и пехоту.</p>
+                        <div class="badge">+30% скорость</div>
+                        <div class="badge">-20% защита</div>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <i class="fas fa-shield-halved" style="font-size: 3rem; color: #d4b87a;"></i>
+                        <h4>Оборона</h4>
+                        <p>Окопы, мешки с песком, минные поля. Изматывай противника и контратакуй.</p>
+                        <div class="badge">+40% защита</div>
+                        <div class="badge">-30% мобильность</div>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <i class="fas fa-users" style="font-size: 3rem; color: #d4b87a;"></i>
+                        <h4>Осада</h4>
+                        <p>Долгая блокада, перекрытие ресурсов, артиллерийские обстрелы.</p>
+                        <div class="badge">-50% ресурсы врага</div>
+                        <div class="badge">+7 дней</div>
+                    </div>
+                    
+                    <div class="strategy-card">
+                        <i class="fas fa-tree" style="font-size: 3rem; color: #d4b87a;"></i>
+                        <h4>Партизанская</h4>
+                        <p>Диверсии, засады, рейды в тыл врага. Используй природные укрытия.</p>
+                        <div class="badge">+50% скрытность</div>
+                        <div class="badge">-30% прямой бой</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- БРОНЯ -->
+        <div id="armor" class="war-content">
+            <div class="war-card">
+                <h3><i class="fas fa-vest"></i> БРОНЕЖИЛЕТЫ И ЗАЩИТА</h3>
+                
+                <div class="vehicle-grid" style="grid-template-columns: repeat(4, 1fr);">
+                    <div class="vehicle-card">
+                        <i class="fas fa-mask" style="font-size: 3rem; color: #d4b87a;"></i>
+                        <h4>Противогаз</h4>
+                        <p>Защита от химии</p>
+                        <div class="stat-bar"><div class="stat-bar-fill" style="width:80%"></div></div>
+                    </div>
+                    
+                    <div class="vehicle-card">
+                        <i class="fas fa-vest" style="font-size: 3rem; color: #d4b87a;"></i>
+                        <h4>РАТНИК C2</h4>
+                        <p>Защита 40%</p>
+                        <div class="stat-bar"><div class="stat-bar-fill" style="width:40%"></div></div>
+                    </div>
+                    
+                    <div class="vehicle-card">
+                        <i class="fas fa-shield-halved" style="font-size: 3rem; color: #d4b87a;"></i>
+                        <h4>РАТНИК C4</h4>
+                        <p>Защита 65%</p>
+                        <div class="stat-bar"><div class="stat-bar-fill" style="width:65%"></div></div>
+                    </div>
+                    
+                    <div class="vehicle-card">
+                        <i class="fas fa-helmet-battle" style="font-size: 3rem; color: #d4b87a;"></i>
+                        <h4>6Б45</h4>
+                        <p>Титан, класс 6А</p>
+                        <div class="stat-bar"><div class="stat-bar-fill" style="width:70%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>POLITFOX</h4>
+                <ul>
+                    <li><a href="#">О проекте</a></li>
+                    <li><a href="#">Команда</a></li>
+                    <li><a href="#">История сервера</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>РЕСУРСЫ</h4>
+                <ul>
+                    <li><a href="#">Форум</a></li>
+                    <li><a href="#">Discord</a></li>
+                    <li><a href="#">Донат</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>ССЫЛКИ</h4>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="weapons.html">Оружие</a></li>
+                    <li><a href="war.html">Войны</a></li>
+                    <li><a href="brewery.html">Пивоварение</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container copyright">
+            <p>© 2025 PolitFox | Военно-политический сервер 2000-х</p>
+        </div>
+    </footer>
+
+    <div class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        function showWarTab(tabName) {
+            // Убираем active у всех вкладок
+            document.querySelectorAll('.war-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Добавляем active текущей вкладке
+            event.target.classList.contains('war-tab') 
+                ? event.target.classList.add('active')
+                : event.target.parentElement.classList.add('active');
+            
+            // Скрываем весь контент
+            document.querySelectorAll('.war-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Показываем нужный контент
+            document.getElementById(tabName).classList.add('active');
+        }
+    </script>
+</body>
+</html>

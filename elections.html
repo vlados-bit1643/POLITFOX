@@ -1,0 +1,339 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolitFox | Выборы</title>
+    
+    <!-- Подключаем шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Общие стили -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .election-header {
+            background: linear-gradient(145deg, #1a3a2a, #0f2a1f);
+            border: 4px solid #d4b87a;
+            border-radius: 60px;
+            padding: 50px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .election-timer {
+            background: #0f1f0f;
+            border: 4px solid #d4b87a;
+            border-radius: 80px;
+            padding: 30px 50px;
+            margin: 30px auto;
+            display: inline-block;
+        }
+        
+        .timer-digits {
+            font-size: 4rem;
+            font-family: 'Orbitron', monospace;
+            color: #d4b87a;
+            text-shadow: 0 0 30px #d4b87a;
+        }
+        
+        .party-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .party-card {
+            background: #1a2a1a;
+            border: 3px solid #5f8f5f;
+            border-radius: 40px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        
+        .party-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4b87a;
+            box-shadow: 0 15px 40px rgba(200, 180, 100, 0.3);
+        }
+        
+        .party-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .party-name {
+            font-size: 1.8rem;
+            color: #d4b87a;
+            margin-bottom: 15px;
+        }
+        
+        .party-desc {
+            color: #c0e0c0;
+            margin: 15px 0;
+        }
+        
+        .party-effect {
+            background: #0f1f0f;
+            border-radius: 30px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .city-card {
+            background: #1a2a1a;
+            border: 3px solid #5f8f5f;
+            border-radius: 30px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .city-icon {
+            font-size: 3rem;
+        }
+        
+        .mayor-name {
+            color: #d4b87a;
+            font-weight: 800;
+        }
+        
+        .election-progress {
+            height: 30px;
+            background: #0f1f0f;
+            border-radius: 30px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #5f8f5f, #d4b87a);
+            width: 0%;
+        }
+        
+        .vote-button {
+            background: #2f5f2f;
+            border: 3px solid #d4b87a;
+            color: white;
+            padding: 20px 60px;
+            border-radius: 60px;
+            font-size: 2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 30px 0;
+        }
+        
+        .vote-button:hover {
+            background: #3f7a3f;
+            transform: scale(1.1);
+            box-shadow: 0 0 40px #d4b87a;
+        }
+        
+        .mayor-privileges {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .privilege-card {
+            background: #1a2a1a;
+            border: 3px solid #d4b87a;
+            border-radius: 30px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .privilege-icon {
+            font-size: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar"></div>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="header-logo">
+                <i class="fas fa-fox logo-icon"></i>
+                <div class="logo-text">
+                    <h1>POLITFOX</h1>
+                    <p>ВОЕННО-ПОЛИТИЧЕСКИЙ СЕРВЕР 2000-Х</p>
+                </div>
+            </div>
+            <div class="server-status">
+                <div class="status-dot"></div>
+                <div class="status-text">ГАРНИЗОН <span style="color: #a0ffa0;">ONLINE</span></div>
+                <i class="fas fa-shield-alt" style="color: #d4b87a; font-size: 1.5rem;"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="nav-bar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="weapons.html"><i class="fas fa-gun"></i> Оружие</a></li>
+                <li><a href="war.html"><i class="fas fa-skull"></i> Войны</a></li>
+                <li><a href="brewery.html"><i class="fas fa-beer"></i> Пивоварение</a></li>
+                <li><a href="industry.html"><i class="fas fa-industry"></i> Промышленность</a></li>
+                <li><a href="mobs.html"><i class="fas fa-paw"></i> Мобы</a></li>
+                <li><a href="sanctions.html"><i class="fas fa-ban"></i> Санкции</a></li>
+                <li><a href="mp3.html"><i class="fas fa-headphones"></i> MP3 плеер</a></li>
+                <li><a href="elections.html" class="active"><i class="fas fa-vote-yea"></i> Выборы</a></li>
+                <li><a href="economy.html"><i class="fas fa-coins"></i> Экономика</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- Заголовок -->
+        <div class="election-header">
+            <h1 style="font-size: 3.5rem; color: #d4b87a; margin-bottom: 20px;">🗳️ ВЫБОРЫ МЭРОВ</h1>
+            <p style="color: #c0e0c0; font-size: 1.3rem;">Каждый месяц 30-31 числа жители городов выбирают своего мэра</p>
+        </div>
+
+        <!-- Таймер -->
+        <div style="text-align: center;">
+            <div class="election-timer">
+                <div style="color: #c0e0c0; margin-bottom: 10px;">ДО ВЫБОРОВ ОСТАЛОСЬ:</div>
+                <div class="timer-digits" id="electionTimer">0 ДНЕЙ 00:00:00</div>
+            </div>
+        </div>
+
+        <!-- Города -->
+        <h2 class="section-title"><i class="fas fa-city"></i> ГОРОДА И ДЕЙСТВУЮЩИЕ МЭРЫ</h2>
+        
+        <div class="cities-grid">
+            <div class="city-card">
+                <div class="city-icon">🏙️</div>
+                <div>
+                    <h3 style="color: #d4b87a;">ЦЕНТРАЛЬНЫЙ</h3>
+                    <p>Мэр: <span class="mayor-name">xX_Vovan_Xx</span></p>
+                    <p>Партия: Патриоты</p>
+                </div>
+            </div>
+            <div class="city-card">
+                <div class="city-icon">🏭</div>
+                <div>
+                    <h3 style="color: #d4b87a;">ИНДУСТРИАЛЬНЫЙ</h3>
+                    <p>Мэр: <span class="mayor-name">SteelMaster</span></p>
+                    <p>Партия: Либералы</p>
+                </div>
+            </div>
+            <div class="city-card">
+                <div class="city-icon">⚓</div>
+                <div>
+                    <h3 style="color: #d4b87a;">ПОРТОВЫЙ</h3>
+                    <p>Мэр: <span class="mayor-name">CaptainMorgan</span></p>
+                    <p>Партия: Пираты</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Партии -->
+        <h2 class="section-title"><i class="fas fa-flag"></i> ПОЛИТИЧЕСКИЕ ПАРТИИ</h2>
+        
+        <div class="party-grid">
+            <!-- Патриоты -->
+            <div class="party-card">
+                <div class="party-icon">⚔️</div>
+                <div class="party-name">ПАТРИОТЫ</div>
+                <div class="party-desc">Увеличение военной мощи, защита границ, армия</div>
+                <div class="party-effect">
+                    <span class="badge">+20% атака</span>
+                    <span class="badge">+15% защита</span>
+                </div>
+            </div>
+            
+            <!-- Либералы -->
+            <div class="party-card">
+                <div class="party-icon">💰</div>
+                <div class="party-name">ЛИБЕРАЛЫ</div>
+                <div class="party-desc">Свободная торговля, низкие налоги, бизнес</div>
+                <div class="party-effect">
+                    <span class="badge">+30% торговля</span>
+                    <span class="badge">-10% налоги</span>
+                </div>
+            </div>
+            
+            <!-- Социалисты -->
+            <div class="party-card">
+                <div class="party-icon">🤝</div>
+                <div class="party-name">СОЦИАЛИСТЫ</div>
+                <div class="party-desc">Социальные программы, помощь новичкам, медицина</div>
+                <div class="party-effect">
+                    <span class="badge">+25% регенерация</span>
+                    <span class="badge">+20% опыт</span>
+                </div>
+            </div>
+            
+            <!-- Милитаристы -->
+            <div class="party-card">
+                <div class="party-icon">🎖️</div>
+                <div class="party-name">МИЛИТАРИСТЫ</div>
+                <div class="party-desc">Захват территорий, военные технологии, оружие</div>
+                <div class="party-effect">
+                    <span class="badge">-20% исследования</span>
+                    <span class="badge">+25% захват</span>
+                </div>
+            </div>
+            
+            <!-- Анархисты -->
+            <div class="party-card">
+                <div class="party-icon">🔥</div>
+                <div class="party-name">АНАРХИСТЫ</div>
+                <div class="party-desc">Минимум законов, свобода действий, хаос</div>
+                <div class="party-effect">
+                    <span class="badge">+50% дроп</span>
+                    <span class="badge">-30% защита</span>
+                </div>
+            </div>
+            
+            <!-- Зелёные -->
+            <div class="party-card">
+                <div class="party-icon">🌿</div>
+                <div class="party-name">ЗЕЛЁНЫЕ</div>
+                <div class="party-desc">Экология, фермерство, возобновляемые ресурсы</div>
+                <div class="party-effect">
+                    <span class="badge">+40% урожай</span>
+                    <span class="badge">+20% ресурсы</span>
+                </div>
+            </div>
+            
+            <!-- Технократы -->
+            <div class="party-card">
+                <div class="party-icon">⚙️</div>
+                <div class="party-name">ТЕХНОКРАТЫ</div>
+                <div class="party-desc">Промышленность, исследования, производство</div>
+                <div class="party-effect">
+                    <span class="badge">-15% крафт</span>
+                    <span class="badge">+30% наука</span>
+                </div>
+            </div>
+            
+            <!-- Пираты -->
+            <div class="party-card">
+                <div class="party-icon">🏴‍☠️</div>
+                <div class="party-name">ПИРАТЫ</div>
+                <div class="party-desc">Морская торговля, контрабанда, налёт

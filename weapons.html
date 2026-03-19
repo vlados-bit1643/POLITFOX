@@ -1,0 +1,271 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolitFox | Оружие</title>
+    
+    <!-- Подключаем шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Общие стили -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Стили для оружия */
+        .weapon-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .weapon-display {
+            background: #152015;
+            border: 3px solid #5f8f5f;
+            border-radius: 25px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .weapon-display:hover {
+            border-color: #d4b87a;
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px -8px #2f5f2f;
+        }
+
+        .weapon-3d {
+            width: 100%;
+            height: 200px;
+            background: #0f1f0f;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #4f6f4f;
+        }
+
+        .weapon-canvas {
+            display: grid;
+            grid-template-columns: repeat(24, 10px);
+            grid-template-rows: repeat(16, 10px);
+            gap: 1px;
+            width: 250px;
+            height: 170px;
+            margin: 0 auto;
+            image-rendering: pixelated;
+        }
+
+        .weapon-pixel {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+        }
+
+        .item-name {
+            font-size: 1.5rem;
+            color: #d4b87a;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .item-era {
+            font-size: 1rem;
+            color: #a0d0a0;
+            margin-bottom: 12px;
+        }
+
+        .era-tabs {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .era-tab {
+            background: #1a2f1a;
+            border: 2px solid #5f8f5f;
+            color: #d0f0d0;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .era-tab:hover, .era-tab.active {
+            background: #2f5f2f;
+            border-color: #d4b87a;
+        }
+
+        .era-content {
+            display: none;
+        }
+
+        .era-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar"></div>
+
+    <header class="header">
+        <div class="container header-content">
+            <div class="header-logo">
+                <i class="fas fa-fox logo-icon"></i>
+                <div class="logo-text">
+                    <h1>POLITFOX</h1>
+                    <p>ВОЕННО-ПОЛИТИЧЕСКИЙ СЕРВЕР 2000-Х</p>
+                </div>
+            </div>
+            <div class="server-status">
+                <div class="status-dot"></div>
+                <div class="status-text">ГАРНИЗОН <span style="color: #a0ffa0;">ONLINE</span></div>
+                <i class="fas fa-shield-alt" style="color: #d4b87a; font-size: 1.5rem;"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Навигация - обрати внимание на class="active" у ссылки на оружие -->
+    <div class="nav-bar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="weapons.html" class="active"><i class="fas fa-gun"></i> Оружие</a></li>
+                <li><a href="war.html"><i class="fas fa-skull"></i> Войны</a></li>
+                <li><a href="brewery.html"><i class="fas fa-beer"></i> Пивоварение</a></li>
+                <li><a href="industry.html"><i class="fas fa-industry"></i> Промышленность</a></li>
+                <li><a href="mobs.html"><i class="fas fa-paw"></i> Мобы</a></li>
+                <li><a href="sanctions.html"><i class="fas fa-ban"></i> Санкции</a></li>
+                <li><a href="mp3.html"><i class="fas fa-headphones"></i> MP3 плеер</a></li>
+                <li><a href="elections.html"><i class="fas fa-vote-yea"></i> Выборы</a></li>
+                <li><a href="economy.html"><i class="fas fa-coins"></i> Экономика</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <main class="container">
+        <h1 class="section-title"><i class="fas fa-gun"></i> АРСЕНАЛ POLITFOX</h1>
+        
+        <!-- Вкладки эпох -->
+        <div class="era-tabs">
+            <div class="era-tab active" onclick="showEra('modern')">СОВРЕМЕННОСТЬ (1991-2025)</div>
+            <div class="era-tab" onclick="showEra('future')">БУДУЩЕЕ (2025-2035)</div>
+        </div>
+
+        <!-- Современное оружие -->
+        <div id="modern-era" class="era-content active">
+            <h2 style="color: #d4b87a; margin: 30px 0;">Современное оружие</h2>
+            <div class="weapon-showcase">
+                <!-- HK416 -->
+                <div class="weapon-display">
+                    <div class="weapon-3d">
+                        <div class="weapon-canvas">
+                            <!-- Здесь будет пиксельная текстура через JS или статическая -->
+                            <script>
+                                // Упрощенная генерация текстуры
+                                for(let i=0; i<384; i++) {
+                                    document.write('<div class="weapon-pixel" style="background:#3a4a5a;"></div>');
+                                }
+                            </script>
+                        </div>
+                    </div>
+                    <div class="item-name">HK416</div>
+                    <div class="item-era">2004 | 5.56×45мм</div>
+                    <p>Немецкая штурмовая винтовка, газопоршневая система. Используется спецназом США.</p>
+                </div>
+                
+                <!-- SCAR -->
+                <div class="weapon-display">
+                    <div class="weapon-3d">
+                        <div class="weapon-canvas">
+                            <script>for(let i=0; i<384; i++) document.write('<div class="weapon-pixel" style="background:#c9b27c;"></div>');</script>
+                        </div>
+                    </div>
+                    <div class="item-name">SCAR-L</div>
+                    <div class="item-era">2007 | 5.56×45мм</div>
+                    <p>Модульная винтовка для сил спецопераций.</p>
+                </div>
+                
+                <!-- M4A1 -->
+                <div class="weapon-display">
+                    <div class="weapon-3d">
+                        <div class="weapon-canvas">
+                            <script>for(let i=0; i<384; i++) document.write('<div class="weapon-pixel" style="background:#6a7a8a;"></div>');</script>
+                        </div>
+                    </div>
+                    <div class="item-name">M4A1</div>
+                    <div class="item-era">1994 | 5.56×45мм</div>
+                    <p>Карабин на базе M16, планки Picatinny.</p>
+                </div>
+                
+                <!-- АК-12 -->
+                <div class="weapon-display">
+                    <div class="weapon-3d">
+                        <div class="weapon-canvas">
+                            <script>for(let i=0; i<384; i++) document.write('<div class="weapon-pixel" style="background:#2a3a2a;"></div>');</script>
+                        </div>
+                    </div>
+                    <div class="item-name">АК-12</div>
+                    <div class="item-era">2011 | 5.45×39мм</div>
+                    <p>Новейший автомат Калашникова.</p>
+                </div>
+                
+                <!-- G36 -->
+                <div class="weapon-display">
+                    <div class="weapon-3d">
+                        <div class="weapon-canvas">
+                            <script>for(let i=0; i<384; i++) document.write('<div class="weapon-pixel" style="background:#4d6b3a;"></div>');</script>
+                        </div>
+                    </div>
+                    <div class="item-name">G36</div>
+                    <div class="item-era">1997 | 5.56×45мм</div>
+                    <p>Немецкий автомат с интегрированной оптикой.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Оружие будущего -->
+        <div id="future-era" class="era-content">
+            <h2 style="color: #d4b87a; margin: 30px 0;">Оружие будущего</h2>
+            <div class="weapon-showcase">
+                <!-- NGSW -->
+                <div class="weapon-display">
+                    <div class="weapon-3d">
+                        <div class="weapon-canvas">
+                            <script>for(let i=0; i<384; i++) document.write('<div class="weapon-pixel" style="background:#1e2a2e;"></div>');</script>
+                        </div>
+                    </div>
+                    <div class="item-name">NGSW</div>
+                    <div class="item-era">2025 | 6.8×51мм</div>
+                    <p>Программа нового стрелкового оружия США.</p>
+                </div>
+                
+                <!-- АК-12М -->
+                <div class="weapon-display">
+                    <div class="weapon-3d">
+                        <div class="weapon-canvas">
+                            <script>for(let i=0; i<384; i++) document.write('<div class="weapon-pixel" style="background:#2a3a3a;"></div>');</script>
+                        </div>
+                    </div>
+                    <div class="item-name">АК-12М</div>
+                    <div class="item-era">2025 | 5.45×39мм</div>
+                    <p>Модернизация АК-12 с новыми планками.</p>
+                </div>
+                
+                <!-- Рельсотрон -->
+                <div class="weapon-display">
+                    <div class="weapon-3d">
+                        <div class="weapon-canvas">
+                            <script>for(let i=0; i<384; i++) document.write('<div class="weapon-pixel" style="background:#7a8a9a;"></div>');</script>
+                        </div>
+                    </div>
+                    <div class="item-name">Рельсотрон</div>
+                    <div class="item-era">2030 |

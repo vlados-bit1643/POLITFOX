@@ -1,0 +1,1444 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolitFox | Военно-политический сервер 2000-х</title>
+    <!-- Подключаем шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Rajdhani:wght@400;500;600;700&family=Press+Start+2P&family=Orbitron:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== ОСНОВНЫЕ СТИЛИ ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0f0a;
+            background-image: radial-gradient(circle at 30% 40%, rgba(60, 100, 60, 0.15) 0%, transparent 40%),
+                              linear-gradient(135deg, #0c150c 0%, #1a2a1a 100%);
+            color: #e0e8e0;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, .section-title, .header-logo, .nav-links a {
+            font-family: 'Orbitron', 'Rajdhani', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* ========== ШАПКА ========== */
+        .top-bar {
+            background: linear-gradient(90deg, #2a4a2a 0%, #5a8f5a 50%, #2a4a2a 100%);
+            height: 6px;
+            width: 100%;
+            box-shadow: 0 0 20px #8fbf8f;
+        }
+
+        .header {
+            padding: 20px 0;
+            border-bottom: 2px solid #5f8f5f;
+            background: rgba(10, 30, 10, 0.8);
+            backdrop-filter: blur(10px);
+            margin-bottom: 30px;
+            box-shadow: 0 5px 30px rgba(0, 20, 0, 0.8);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-icon {
+            font-size: 54px;
+            color: #d4b87a;
+            filter: drop-shadow(0 0 15px #d4b87a);
+        }
+
+        .logo-text h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #e0f0e0, #d4b87a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+            text-shadow: 0 0 20px rgba(180, 220, 150, 0.5);
+        }
+
+        .logo-text p {
+            font-size: 1rem;
+            color: #b0d0b0;
+            letter-spacing: 4px;
+        }
+
+        .server-status {
+            background: #1a2a1a;
+            border: 2px solid #6f9f6f;
+            padding: 12px 30px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 0 20px #5f8f5f;
+        }
+
+        .status-dot {
+            width: 16px;
+            height: 16px;
+            background-color: #a0ffa0;
+            border-radius: 50%;
+            box-shadow: 0 0 20px #a0ffa0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* ========== НАВИГАЦИЯ ========== */
+        .nav-bar {
+            background: rgba(0, 10, 0, 0.8);
+            padding: 15px 0;
+            border-bottom: 2px solid #4a6f4a;
+            border-top: 2px solid #4a6f4a;
+            margin-bottom: 30px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #d0e8d0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 8px 12px;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links a i {
+            color: #d4b87a;
+            font-size: 1.2rem;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #d4b87a;
+            color: #ffffff;
+            text-shadow: 0 0 15px #d4b87a;
+            transform: translateY(-2px);
+        }
+
+        /* ========== ГЛАВНЫЙ БАННЕР ========== */
+        .hero-banner {
+            background: linear-gradient(145deg, #152015, #1f3a1f);
+            border: 3px solid #6f9f6f;
+            border-radius: 50px;
+            padding: 50px 60px;
+            margin-bottom: 50px;
+            box-shadow: 0 20px 40px -15px black, inset 0 0 50px rgba(100, 200, 100, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::before {
+            content: "2000s // POLITFOX";
+            position: absolute;
+            bottom: 15px;
+            right: 25px;
+            font-size: 5rem;
+            font-weight: 900;
+            color: rgba(150, 220, 150, 0.05);
+            font-family: 'Orbitron', sans-serif;
+            white-space: nowrap;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #f0fff0;
+            margin-bottom: 20px;
+            text-shadow: 0 0 25px #8fbf8f;
+        }
+
+        .hero-text {
+            font-size: 1.3rem;
+            max-width: 70%;
+            color: #c8e0c8;
+        }
+
+        /* ========== ЗАГОЛОВКИ СЕКЦИЙ ========== */
+        .section-title {
+            font-size: 2.4rem;
+            margin: 40px 0 25px 0;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #5f8f5f;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #e0f8e0;
+        }
+
+        .section-title i {
+            font-size: 2.4rem;
+            color: #d4b87a;
+        }
+
+        /* ========== СЕТКА КАРТОЧЕК ========== */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: rgba(15, 30, 15, 0.9);
+            backdrop-filter: blur(5px);
+            border: 2px solid #4f6f4f;
+            border-radius: 30px;
+            padding: 30px 25px;
+            transition: all 0.25s ease;
+            box-shadow: 0 10px 20px rgba(0, 10, 0, 0.8);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: #a0d0a0;
+            box-shadow: 0 20px 30px -8px #2f5f2f, 0 0 40px rgba(150, 255, 150, 0.3);
+            background: #1f3a1f;
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(180deg, #d4b87a, #6f9f6f);
+        }
+
+        .card-icon {
+            font-size: 3.2rem;
+            color: #d4b87a;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 10px #2f4f2f);
+        }
+
+        .card h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+            color: #f0fff0;
+        }
+
+        .card p {
+            color: #c0e0c0;
+            font-size: 1rem;
+            margin-bottom: 20px;
+        }
+
+        .card-tag {
+            display: inline-block;
+            background: #1e3a1e;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #d4b87a;
+            border: 2px solid #6f9f6f;
+        }
+
+        /* ========== ОНЛАЙН КАРТА ========== */
+        .map-container {
+            background: #152015;
+            border: 4px solid #6f9f6f;
+            border-radius: 40px;
+            padding: 30px;
+            margin-bottom: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-container:hover {
+            border-color: #a0d0a0;
+            box-shadow: 0 0 60px rgba(150, 220, 150, 0.4);
+            transform: scale(1.02);
+        }
+
+        .map-preview {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .map-info {
+            flex: 1;
+        }
+
+        .map-info h3 {
+            font-size: 2.8rem;
+            color: #d4b87a;
+            margin-bottom: 20px;
+        }
+
+        .map-info p {
+            font-size: 1.2rem;
+            color: #c0e8c0;
+            margin-bottom: 25px;
+        }
+
+        .map-badge {
+            display: inline-block;
+            background: #1f3f1f;
+            border: 3px solid #a0d0a0;
+            padding: 12px 30px;
+            border-radius: 50px;
+            color: #d4b87a;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .map-image {
+            width: 350px;
+            height: 220px;
+            background: linear-gradient(145deg, #1f4a1f, #0f2f0f);
+            border: 4px solid #6f9f6f;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-image::before {
+            content: "🗺️";
+            font-size: 6rem;
+            opacity: 0.6;
+        }
+
+        .map-image::after {
+            content: "ОТКРЫТЬ КАРТУ";
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #d4b87a;
+            font-weight: 800;
+            background: rgba(0, 15, 0, 0.8);
+            padding: 8px;
+            font-size: 1rem;
+        }
+
+        /* ========== СТИЛИ ДЛЯ ОРУЖИЯ (РЕАЛИСТИЧНЫЕ РЕНДЕРЫ) ========== */
+        .weapon-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .weapon-display {
+            background: #152015;
+            border: 3px solid #5f8f5f;
+            border-radius: 25px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .weapon-display:hover {
+            border-color: #d4b87a;
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px -8px #2f5f2f, 0 0 40px rgba(200, 180, 100, 0.3);
+        }
+
+        .weapon-3d {
+            width: 100%;
+            height: 200px;
+            background: #0f1f0f;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #4f6f4f;
+            position: relative;
+            box-shadow: inset 0 0 30px #0f1f0f;
+        }
+
+        /* Реалистичные пиксельные спрайты 24x16 как в ресурспаках */
+        .weapon-canvas {
+            display: grid;
+            grid-template-columns: repeat(24, 10px);
+            grid-template-rows: repeat(16, 10px);
+            gap: 1px;
+            width: 250px;
+            height: 170px;
+            margin: 0 auto;
+            image-rendering: pixelated;
+            filter: drop-shadow(0 0 15px rgba(100, 200, 100, 0.5));
+        }
+
+        .weapon-pixel {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            transition: 0.1s;
+        }
+
+        /* Цветовая палитра для реалистичного оружия */
+        .rgb-metal { background: linear-gradient(145deg, #6a7a8a, #4a5a6a); }
+        .rgb-dark-metal { background: #3a4a5a; }
+        .rgb-wood { background: linear-gradient(145deg, #8b5a2b, #5a3a1a); }
+        .rgb-dark-wood { background: #4a2a1a; }
+        .rgb-polymer { background: linear-gradient(145deg, #2d3a2d, #1a2a1a); }
+        .rgb-tan { background: #c9b27c; }
+        .rgb-olive { background: #4d6b3a; }
+        .rgb-steel { background: #7a8a9a; }
+        .rgb-carbon { background: #1e2a2e; }
+        .rgb-gold { background: #d4a017; }
+        .rgb-red-dot { background: #ff3a3a; }
+
+        .item-name {
+            font-size: 1.5rem;
+            color: #d4b87a;
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+
+        .item-era {
+            font-size: 1rem;
+            color: #a0d0a0;
+            margin-bottom: 12px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .item-desc {
+            color: #c0e0c0;
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+
+        .weapon-stats {
+            background: #0f1f0f;
+            border-radius: 15px;
+            padding: 15px;
+            border: 2px solid #4f6f4f;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            color: #c0e8c0;
+        }
+
+        .stat-bar {
+            height: 8px;
+            background: #1a2a1a;
+            border-radius: 10px;
+            margin: 5px 0;
+            overflow: hidden;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8fbf8f, #d4b87a);
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+
+        /* ========== СИСТЕМА ВОЙН ========== */
+        .war-tabs {
+            display: flex;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            border-bottom: 3px solid #4f6f4f;
+            padding-bottom: 15px;
+        }
+
+        .war-tab {
+            background: #1a2f1a;
+            border: 2px solid #5f8f5f;
+            color: #d0f0d0;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .war-tab i { color: #d4b87a; }
+        .war-tab:hover, .war-tab.active {
+            background: #2f5a2f;
+            border-color: #d4b87a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px #2f5f2f;
+        }
+
+        .war-content { display: none; }
+        .war-content.active { display: block; }
+
+        .war-card {
+            background: #152015;
+            border: 3px solid #5f8f5f;
+            border-radius: 25px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        /* ========== ПИВОВАРЕНИЕ ========== */
+        .brewery-section {
+            background: #152015;
+            border: 4px solid #5f8f5f;
+            border-radius: 40px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .brewery-tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            border-bottom: 3px solid #5f8f5f;
+            padding-bottom: 15px;
+        }
+
+        .brewery-tab {
+            background: #1a2f1a;
+            border: 2px solid #5f8f5f;
+            color: #d0f0d0;
+            padding: 12px 30px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brewery-tab.active {
+            background: #2f5a2f;
+            border-color: #d4b87a;
+        }
+
+        .brewery-content { display: none; }
+        .brewery-content.active { display: block; }
+
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .recipe-card {
+            background: #1a2a1a;
+            border: 2px solid #6f9f6f;
+            border-radius: 25px;
+            padding: 20px;
+        }
+
+        .recipe-name {
+            font-size: 1.8rem;
+            color: #d4b87a;
+            margin-bottom: 10px;
+        }
+
+        .ingredient-item {
+            padding: 5px 0;
+            color: #c0e0c0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ========== MP3 ПЛЕЕР ========== */
+        .mp3-player {
+            background: #0f1f0f;
+            border: 4px solid #6f9f6f;
+            border-radius: 60px;
+            padding: 30px 40px;
+            margin: 30px 0;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            box-shadow: inset 0 0 30px #1f3f1f;
+        }
+
+        .player-icon {
+            font-size: 6rem;
+            color: #d4b87a;
+            filter: drop-shadow(0 0 25px #d4b87a);
+            animation: spin 10s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .player-info {
+            flex: 1;
+        }
+
+        .player-info h3 {
+            font-size: 2.4rem;
+            color: #d4b87a;
+            margin-bottom: 10px;
+        }
+
+        .player-input {
+            background: #1a2a1a;
+            border: 3px solid #5f8f5f;
+            border-radius: 60px;
+            padding: 15px 25px;
+            width: 100%;
+            max-width: 500px;
+            color: #fff;
+            font-size: 1rem;
+            margin-top: 15px;
+        }
+
+        /* ========== ЯДЕРНОЕ ОРУЖИЕ ========== */
+        .nuke-section {
+            background: linear-gradient(145deg, #1a1f1a, #0a150a);
+            border: 4px solid #d4b87a;
+            border-radius: 50px;
+            padding: 40px;
+            margin: 50px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nuke-title {
+            font-size: 3rem;
+            color: #ff8a8a;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-shadow: 0 0 25px #ff5a5a;
+        }
+
+        .nuke-stages {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .nuke-stage {
+            background: #0f1f0f;
+            border: 3px solid #5f8f5f;
+            border-radius: 25px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stage-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #d4b87a;
+        }
+
+        /* ========== ВЫБОРЫ ========== */
+        .election-card {
+            background: linear-gradient(145deg, #1a3a1a, #0f2a0f);
+            border: 4px solid #d4b87a;
+            border-radius: 40px;
+            padding: 40px;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .election-timer {
+            font-size: 3rem;
+            color: #ffd966;
+            font-family: 'Orbitron', monospace;
+            margin: 20px 0;
+            text-shadow: 0 0 20px #ffb300;
+        }
+
+        /* ========== МОДАЛЬНОЕ ОКНО ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 5, 0, 0.95);
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: #152015;
+            border: 5px solid #6f9f6f;
+            border-radius: 50px;
+            max-width: 1300px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 0 80px #2f5f2f;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #5f8f5f;
+            padding-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            font-size: 2.5rem;
+            color: #d4b87a;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .close-modal {
+            background: none;
+            border: 3px solid #6f9f6f;
+            color: #d0f0d0;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .close-modal:hover {
+            background: #6f9f6f;
+            color: #0a1a0a;
+            transform: rotate(90deg);
+        }
+
+        /* ========== ФУТЕР ========== */
+        .footer {
+            margin-top: 100px;
+            padding: 50px 0;
+            background: #0a150a;
+            border-top: 4px solid #4f6f4f;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1.5rem;
+            color: #d4b87a;
+            margin-bottom: 20px;
+            border-left: 5px solid #6f9f6f;
+            padding-left: 15px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col a {
+            color: #b0d0b0;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: #d4b87a;
+            padding-left: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 2px solid #2f5f2f;
+            color: #8faf8f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar"></div>
+
+<header class="header">
+    <div class="container header-content">
+        <div class="header-logo">
+            <i class="fas fa-fox logo-icon"></i>
+            <div class="logo-text">
+                <h1>POLITFOX</h1>
+                <p>ВОЕННО-ПОЛИТИЧЕСКИЙ СЕРВЕР 2000-Х</p>
+            </div>
+        </div>
+        <div class="server-status">
+            <div class="status-dot"></div>
+            <div class="status-text">ГАРНИЗОН <span style="color: #a0ffa0;">ONLINE</span></div>
+            <i class="fas fa-shield-alt" style="color: #d4b87a; font-size: 1.5rem;"></i>
+        </div>
+    </div>
+</header>
+
+<div class="nav-bar">
+    <div class="container">
+        <ul class="nav-links">
+            <li><a href="#map"><i class="fas fa-map-marked-alt"></i> Карта</a></li>
+            <li><a href="#research"><i class="fas fa-flask"></i> Исследования</a></li>
+            <li><a href="#war"><i class="fas fa-skull"></i> Войны</a></li>
+            <li><a href="#weapon"><i class="fas fa-gun"></i> Оружие</a></li>
+            <li><a href="#brew"><i class="fas fa-beer"></i> Пивоварение</a></li>
+            <li><a href="#money"><i class="fas fa-coins"></i> Заработок</a></li>
+            <li><a href="#mp3"><i class="fas fa-headphones"></i> MP3 плеер</a></li>
+            <li><a href="#events"><i class="fas fa-calendar-alt"></i> Ивенты</a></li>
+            <li><a href="#election"><i class="fas fa-vote-yea"></i> Выборы</a></li>
+            <li><a href="#nuke"><i class="fas fa-radiation"></i> ЯО</a></li>
+        </ul>
+    </div>
+</div>
+
+<main class="container">
+    <!-- БАННЕР -->
+    <div class="hero-banner">
+        <h2 class="hero-title">ДОБРО ПОЖАЛОВАТЬ В ПОЛИТИЧЕСКИЙ ЭКШН</h2>
+        <p class="hero-text">Сервер в стиле 2000-х: войны, выборы, пивоварение, контрабанда и ядерное оружие. Погрузись в атмосферу начала XXI века!</p>
+    </div>
+
+    <!-- ОНЛАЙН КАРТА -->
+    <section id="map">
+        <div class="map-container" onclick="window.open('https://map.politfox.ru', '_blank')">
+            <div class="map-preview">
+                <div class="map-info">
+                    <h3><i class="fas fa-map-marked-alt"></i> ОНЛАЙН КАРТА МИРА</h3>
+                    <p>Актуальная карта территорий, контроль чанков, позиции игроков и техники в реальном времени. Спутниковая съемка 2005 года.</p>
+                    <span class="map-badge"><i class="fas fa-eye"></i> НАЖМИ ДЛЯ ОТКРЫТИЯ</span>
+                </div>
+                <div class="map-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ИССЛЕДОВАНИЯ -->
+    <section id="research">
+        <h2 class="section-title"><i class="fas fa-microscope"></i> НИОКР / ДРЕВО ТЕХНОЛОГИЙ</h2>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;">
+            <div class="card" onclick="showWeapons('coldwar')">
+                <i class="fas fa-temperature-low card-icon"></i>
+                <h3>ХОЛОДНАЯ ВОЙНА</h3>
+                <p>1965-1991: АКМ, М16, РПГ-7, ПТУРы</p>
+                <span class="card-tag">7 технологий</span>
+            </div>
+            <div class="card" onclick="showWeapons('modern')">
+                <i class="fas fa-satellite card-icon"></i>
+                <h3>СОВРЕМЕННОСТЬ</h3>
+                <p>1991-2025: HK416, SCAR, БПЛА, Т-90</p>
+                <span class="card-tag">12 технологий</span>
+            </div>
+            <div class="card" onclick="showWeapons('future')">
+                <i class="fas fa-rocket card-icon"></i>
+                <h3>БУДУЩЕЕ</h3>
+                <p>2025-2035: Рельсотроны, экзоскелеты</p>
+                <span class="card-tag">5 технологий</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ВОЙНЫ -->
+    <section id="war">
+        <h2 class="section-title"><i class="fas fa-skull"></i> СИСТЕМА ВОЙН</h2>
+        
+        <div class="war-tabs">
+            <div class="war-tab active" data-war="mech">⚔️ МЕХАНИКА</div>
+            <div class="war-tab" data-war="armor">🛡️ БРОНЯ</div>
+            <div class="war-tab" data-war="veh">🚀 ТЕХНИКА</div>
+            <div class="war-tab" data-war="strat">🎯 СТРАТЕГИЯ</div>
+        </div>
+
+        <div class="war-content active" id="war-mech">
+            <div class="war-card">
+                <h3 style="color: #d4b87a; margin-bottom: 20px;">ЗАХВАТ ТЕРРИТОРИИ</h3>
+                <ul style="list-style: none;">
+                    <li style="padding: 10px 0;"><i class="fas fa-flag" style="color: #d4b87a;"></i> Удержание флага: 360 секунд</li>
+                    <li style="padding: 10px 0;"><i class="fas fa-cube"></i> Захват чанка 16x16</li>
+                    <li style="padding: 10px 0;"><i class="fas fa-city"></i> Капитуляция города при захвате центра</li>
+                    <li style="padding: 10px 0;"><i class="fas fa-shield-halved"></i> Мешки с песком (4 шт./блок), окопы (глубина 2)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="war-content" id="war-armor">
+            <div class="war-card">
+                <div style="display: grid; grid-template-columns: repeat(3,1fr); gap:20px;">
+                    <div><i class="fas fa-mask" style="font-size:3rem;"></i><br>Противогазы</div>
+                    <div><i class="fas fa-vest" style="font-size:3rem;"></i><br>РАТНИК C2 (защита 40%)</div>
+                    <div><i class="fas fa-shield-halved" style="font-size:3rem;"></i><br>РАТНИК C4 (защита 65%)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="war-content" id="war-veh">
+            <div class="war-card">
+                <div style="display: grid; grid-template-columns: repeat(2,1fr); gap:20px;">
+                    <div>🚜 БМП-3</div><div>🚛 БТР-82</div>
+                    <div>🚂 Т-90</div><div>✈️ Су-25</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="war-content" id="war-strat">
+            <div class="war-card">
+                <p>Блицкриг | Оборона | Осада | Партизанская война</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОРУЖИЕ (кликабельно) -->
+    <section id="weapon">
+        <h2 class="section-title"><i class="fas fa-gun"></i> АРСЕНАЛ</h2>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px;">
+            <div class="card" onclick="showWeapons('modern')">
+                <i class="fas fa-gun card-icon"></i>
+                <h3>СОВРЕМЕННОЕ ОРУЖИЕ</h3>
+                <p>HK416, SCAR, M4, АК-12</p>
+                <span class="card-tag">2000-2025</span>
+            </div>
+            <div class="card" onclick="showWeapons('future')">
+                <i class="fas fa-robot card-icon"></i>
+                <h3>ОРУЖИЕ БУДУЩЕГО</h3>
+                <p>NGSW, Рельсотроны, Экзоскелеты</p>
+                <span class="card-tag">2025-2035</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПИВОВАРЕНИЕ (ВЕРНУЛ!) -->
+    <section id="brew">
+        <h2 class="section-title"><i class="fas fa-beer"></i> ПИВОВАРЕНИЕ</h2>
+        
+        <div class="brewery-section">
+            <div class="brewery-tabs">
+                <div class="brewery-tab active" data-brew="rec">🍺 РЕЦЕПТЫ</div>
+                <div class="brewery-tab" data-brew="eq">⚙️ ОБОРУДОВАНИЕ</div>
+                <div class="brewery-tab" data-brew="barrel">🛢️ БОЧКИ</div>
+                <div class="brewery-tab" data-brew="guide">📖 ГАЙД</div>
+            </div>
+
+            <div class="brewery-content active" id="brew-rec">
+                <div class="recipe-grid">
+                    <div class="recipe-card">
+                        <div class="recipe-name">☕ КОФЕ</div>
+                        <div class="ingredient-item"><i class="fas fa-seedling"></i> 12 какао-бобов</div>
+                        <div class="ingredient-item"><i class="fas fa-tint"></i> 2 ведра молока</div>
+                        <div><i class="fas fa-clock"></i> 2 минуты варки</div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="recipe-name">🔥 ОГНЕННЫЙ ВИСКИ</div>
+                        <div class="ingredient-item"><i class="fas fa-wheat-alt"></i> 10 пшеницы</div>
+                        <div class="ingredient-item"><i class="fas fa-dragon"></i> 2 порошка ифрита</div>
+                        <div><i class="fas fa-clock"></i> 12 мин + 3x дистилляция</div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="recipe-name">🥔 ВОДКА</div>
+                        <div class="ingredient-item"><i class="fas fa-potato"></i> 10 картошки</div>
+                        <div class="ingredient-item"><i class="fas fa-circle"></i> 2 золотых кусочка</div>
+                        <div><i class="fas fa-clock"></i> 18 мин + дистилляция</div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="recipe-name">🏴‍☠️ РОМ</div>
+                        <div class="ingredient-item"><i class="fas fa-cane"></i> 18 тростника</div>
+                        <div><i class="fas fa-clock"></i> 6 мин + дистилляция</div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="recipe-name">🍎 ЯБЛОЧНЫЙ ЛИКЕР</div>
+                        <div class="ingredient-item"><i class="fas fa-apple-alt"></i> 12 яблок</div>
+                        <div><i class="fas fa-clock"></i> 16 мин + бочка 5 лет</div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="recipe-name">🍷 ВИНО</div>
+                        <div class="ingredient-item"><i class="fas fa-grape"></i> 5 ягод</div>
+                        <div><i class="fas fa-clock"></i> 5 мин + бочка 20 лет</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="brewery-content" id="brew-eq">
+                <div style="display: grid; grid-template-columns: repeat(3,1fr); gap:20px;">
+                    <div class="war-card"><i class="fas fa-fire" style="font-size:3rem;"></i><br>Костёр</div>
+                    <div class="war-card"><i class="fas fa-urn" style="font-size:3rem;"></i><br>Котёл с водой</div>
+                    <div class="war-card"><i class="fas fa-flask" style="font-size:3rem;"></i><br>Зельеварочная стойка</div>
+                </div>
+            </div>
+
+            <div class="brewery-content" id="brew-barrel">
+                <div class="war-card">
+                    <i class="fas fa-wine-barrel" style="font-size:4rem; color:#d4b87a;"></i>
+                    <h3 style="color:#d4b87a;">БОЧКИ ИЗ BREWERY</h3>
+                    <p>Формат таблички: "Название|дни" (например "Вино|7300")</p>
+                    <p>Дубовая - ликеры | Еловая - вино | Березовая - настойки</p>
+                </div>
+            </div>
+
+            <div class="brewery-content" id="brew-guide">
+                <div class="war-card">
+                    <ol style="color:#c0e0c0;">
+                        <li>Поставь котёл на костёр</li>
+                        <li>Зажги зажигалкой</li>
+                        <li>Кидай ингредиенты ПКМ по котлу</li>
+                        <li>ПКМ по котлу - посмотреть время</li>
+                        <li>После варки - в бутылки или на дистилляцию</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЗАРАБОТОК -->
+    <section id="money">
+        <h2 class="section-title"><i class="fas fa-coins"></i> ЗАРАБОТОК МОНЕТ</h2>
+        <div class="grid-cards">
+            <div class="card" onclick="openModal('quests')">
+                <i class="fas fa-tasks card-icon"></i>
+                <h3>КОМАНДА /QUEST</h3>
+                <p>Ежедневные и еженедельные квесты. Задания на убийства, сбор ресурсов, доставку.</p>
+                <span class="card-tag">+500-2000 монет</span>
+            </div>
+            <div class="card" onclick="openModal('bp')">
+                <i class="fas fa-hammer card-icon"></i>
+                <h3>КОМАНДА /BP</h3>
+                <p>Боевой пропуск (Battle Pass). 100 уровней, уникальные награды, оружие, скины.</p>
+                <span class="card-tag">+эксклюзивы</span>
+            </div>
+            <div class="card" onclick="openModal('seller')">
+                <i class="fas fa-store card-icon"></i>
+                <h3>КОМАНДА /SELLER</h3>
+                <p>Торговля с NPC. Продавай руду, еду, оружие. Динамические цены.</p>
+                <span class="card-tag">+100-1000 монет/день</span>
+            </div>
+            <div class="card" onclick="openModal('market')">
+                <i class="fas fa-chart-line card-icon"></i>
+                <h3>РЫНОК ИГРОКОВ</h3>
+                <p>Продавай ресурсы игрокам. Создавай магазины, участвуй в аукционах.</p>
+                <span class="card-tag">неограниченно</span>
+            </div>
+            <div class="card" onclick="openModal('services')">
+                <i class="fas fa-handshake card-icon"></i>
+                <h3>УСЛУГИ</h3>
+                <p>Охрана, строительство, доставка, наёмник. Зарабатывай на других игроках.</p>
+                <span class="card-tag">договорная</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MP3 ПЛЕЕР -->
+    <section id="mp3">
+        <h2 class="section-title"><i class="fas fa-headphones"></i> MP3 ПЛЕЕР (2000-Е)</h2>
+        <div class="mp3-player">
+            <i class="fas fa-compact-disc player-icon"></i>
+            <div class="player-info">
+                <h3>ЦИФРОВОЙ АУДИОПЛЕЕР</h3>
+                <p>Вставь ссылку на YouTube, SoundCloud или прямую ссылку на музыку</p>
+                <input type="text" class="player-input" placeholder="https://youtu.be/... или https://...mp3" id="musicUrl">
+                <button style="margin-top:20px; padding:15px 40px; background:#2f5f2f; border:3px solid #d4b87a; color:#fff; border-radius:40px; font-size:1.2rem; cursor:pointer;" onclick="playMusic()">🎵 СЛУШАТЬ</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ИВЕНТЫ -->
+    <section id="events">
+        <h2 class="section-title"><i class="fas fa-calendar-alt"></i> ЕЖЕДНЕВНЫЕ ИВЕНТЫ</h2>
+        <div class="grid-cards">
+            <div class="card" onclick="openModal('airdrop')">
+                <i class="fas fa-parachute-box card-icon"></i>
+                <h3>ЭЙРДРОП</h3>
+                <p>Каждый день в случайное время падает контейнер с лутом. Охраняет Талибанский Джаггернаут с пулемётом.</p>
+                <span class="card-tag">🔫 элитный лут</span>
+            </div>
+            <div class="card" onclick="openModal('split')">
+                <i class="fas fa-fist-raised card-icon"></i>
+                <h3>ТУРНИРЫ ПО СПЛИФФ</h3>
+                <p>PvP-поединки 1x1, 2x2, 5x5. Каждый вечер в 20:00. Призы: монеты, оружие, скины.</p>
+                <span class="card-tag">⚡ рейтинг</span>
+            </div>
+            <div class="card" onclick="openModal('convoy')">
+                <i class="fas fa-truck card-icon"></i>
+                <h3>КОНВОЙ</h3>
+                <p>Охрана или нападение на военный конвой. Техника, взрывчатка, редкие ресурсы.</p>
+                <span class="card-tag">🚛 +2000 монет</span>
+            </div>
+            <div class="card" onclick="openModal('boss')">
+                <i class="fas fa-dragon card-icon"></i>
+                <h3>БОССЫ 21 ВЕКА</h3>
+                <p>Террористы, повстанцы, наёмники. Каждый день новый босс со свитой.</p>
+                <span class="card-tag">👑 легендарный лут</span>
+            </div>
+            <div class="card" onclick="openModal('capture')">
+                <i class="fas fa-flag-checkered card-icon"></i>
+                <h3>ЗАХВАТ ФЛАГА</h3>
+                <p>Командный ивент на захват точек. 2 команды, 30 минут, побеждают сильнейшие.</p>
+                <span class="card-tag">🏆 +опыт</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ВЫБОРЫ -->
+    <section id="election">
+        <h2 class="section-title"><i class="fas fa-vote-yea"></i> СИСТЕМА ВЫБОРОВ</h2>
+        <div class="election-card">
+            <i class="fas fa-city" style="font-size:4rem; color:#d4b87a; margin-bottom:20px;"></i>
+            <h3 style="font-size:2.5rem; color:#d4b87a;">ВЫБОРЫ МЭРА</h3>
+            <div class="election-timer" id="electionTimer">29 ДНЕЙ 23:59:59</div>
+            <p style="font-size:1.3rem; margin:20px 0;">Голосование проходит 30-31 числа каждого месяца. Победитель становится мэром города на месяц.</p>
+            <div style="display: grid; grid-template-columns: repeat(3,1fr); gap:20px; margin-top:30px;">
+                <div><i class="fas fa-building"></i> Партии</div>
+                <div><i class="fas fa-check-double"></i> Голосование</div>
+                <div><i class="fas fa-crown"></i> Управление</div>
+            </div>
+            <button style="margin-top:30px; padding:15px 50px; background:#d4b87a; border:none; border-radius:40px; font-size:1.3rem; font-weight:800; cursor:pointer;" onclick="openModal('election')">ПРОГОЛОСОВАТЬ</button>
+        </div>
+    </section>
+
+    <!-- ЯДЕРНОЕ ОРУЖИЕ -->
+    <section id="nuke">
+        <div class="nuke-section">
+            <div class="nuke-title">
+                <i class="fas fa-radiation"></i> ЯДЕРНОЕ ОРУЖИЕ
+                <span style="font-size:1rem; background:#aa3a3a; padding:8px 20px; border-radius:30px;">ULTRA CLASSIFIED</span>
+            </div>
+            
+            <div class="nuke-stages">
+                <div class="nuke-stage"><div class="stage-number">1</div>ЗАПРОС</div>
+                <div class="nuke-stage"><div class="stage-number">2</div>ВЕРИФИКАЦИЯ</div>
+                <div class="nuke-stage"><div class="stage-number">3</div>ПОДТВЕРЖДЕНИЕ</div>
+                <div class="nuke-stage"><div class="stage-number">4</div>ЗАПУСК</div>
+            </div>
+
+            <div style="display: flex; gap:30px; align-items:center; margin-top:30px;">
+                <i class="fas fa-rocket" style="font-size:6rem; color:#ff8a8a; animation:float 3s infinite;"></i>
+                <div>
+                    <h4 style="color:#d4b87a;">БАЛЛИСТИЧЕСКИЕ РАКЕТЫ:</h4>
+                    <p>Р-36М (Сатана) | Тополь-М | Ярс</p>
+                    <p>Мощность: 500 кт | Радиус: 500 блоков | Время полёта: 5 мин</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- МОДАЛЬНЫЕ ОКНА -->
+<div class="modal" id="weaponModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">АРСЕНАЛ</h2>
+            <button class="close-modal" onclick="closeModal()">×</button>
+        </div>
+        <div class="weapon-showcase" id="weaponShowcase"></div>
+    </div>
+</div>
+
+<div class="modal" id="infoModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="infoTitle">ИНФОРМАЦИЯ</h2>
+            <button class="close-modal" onclick="closeInfoModal()">×</button>
+        </div>
+        <div id="infoContent" style="color:#c0e0c0; font-size:1.2rem;"></div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container footer-grid">
+        <div class="footer-col">
+            <h4>POLITFOX</h4>
+            <ul>
+                <li><a href="#">О проекте</a></li>
+                <li><a href="#">Команда</a></li>
+                <li><a href="#">История сервера</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>РЕСУРСЫ</h4>
+            <ul>
+                <li><a href="#">Форум</a></li>
+                <li><a href="#">Discord</a></li>
+                <li><a href="#">Донат</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>ПРАВОВАЯ ИНФОРМАЦИЯ</h4>
+            <ul>
+                <li><a href="#">Политика конфиденциальности</a></li>
+                <li><a href="#">Пользовательское соглашение</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="container copyright">
+        <p>© 2025 PolitFox | Военно-политический сервер 2000-х | Все права защищены</p>
+    </div>
+</footer>
+
+<script>
+    // ========== ДАННЫЕ ОБ ОРУЖИИ ==========
+    const weaponData = {
+        modern: [
+            {name: 'HK416', year: '2004', caliber: '5.56×45мм', damage: 50, accuracy: 70, desc: 'Немецкая штурмовая винтовка, газопоршневая система. Используется спецназом США.', type: 'hk416'},
+            {name: 'SCAR-L', year: '2007', caliber: '5.56×45мм', damage: 48, accuracy: 72, desc: 'Модульная винтовка для сил спецопераций. Регулируемый приклад.', type: 'scar'},
+            {name: 'M4A1', year: '1994', caliber: '5.56×45мм', damage: 45, accuracy: 68, desc: 'Карабин на базе M16. Планки Picatinny, глушитель.', type: 'm4a1'},
+            {name: 'АК-12', year: '2011', caliber: '5.45×39мм', damage: 52, accuracy: 65, desc: 'Новейший автомат Калашникова. Эргономика, планки Пикатинни.', type: 'ak12'},
+            {name: 'G36', year: '1997', caliber: '5.56×45мм', damage: 47, accuracy: 68, desc: 'Немецкий автомат с интегрированной оптикой.', type: 'g36'},
+            {name: 'FN FAL', year: '2000', caliber: '7.62×51мм', damage: 58, accuracy: 60, desc: 'Бельгийская автоматическая винтовка, тяжёлый калибр.', type: 'fnal'}
+        ],
+        future: [
+            {name: 'NGSW', year: '2025', caliber: '6.8×51мм', damage: 68, accuracy: 82, desc: 'Программа нового стрелкового оружия США. Умный прицел.', type: 'ngsw'},
+            {name: 'АК-12М', year: '2025', caliber: '5.45×39мм', damage: 58, accuracy: 72, desc: 'Модернизация АК-12. Новые планки, улучшенная эргономика.', type: 'ak12m'},
+            {name: 'FX-19', year: '2030', caliber: '6.5мм', damage: 72, accuracy: 88, desc: 'Экспериментальный автомат с ИИ-прицелом.', type: 'fx19'},
+            {name: 'Рельсотрон', year: '2030', caliber: 'электромагнитный', damage: 95, accuracy: 90, desc: 'Электромагнитная пушка. Скорость снаряда 3000 м/с.', type: 'railgun'},
+            {name: 'Лазерная винтовка', year: '2032', caliber: 'лазер', damage: 80, accuracy: 95, desc: 'Боевой лазер. Мгновенное поражение.', type: 'laser'},
+            {name: 'Экзоскелет', year: '2035', caliber: 'система', damage: 40, accuracy: 70, desc: 'Боевой экзоскелет Ratnik-3. Увеличивает силу и защиту.', type: 'exo'}
+        ]
+    };
+
+    // ========== ГЕНЕРАЦИЯ РЕАЛИСТИЧНЫХ ТЕКСТУР ==========
+    function generateRealisticWeapon(type) {
+        const grid = Array(16).fill().map(() => Array(24).fill('#0f1f0f'));
+        
+        // Базовый контур для всех автоматов
+        for(let y=4; y<=11; y++) {
+            for(let x=3; x<=20; x++) {
+                grid[y][x] = '#3a4a5a';
+            }
+        }
+
+        switch(type) {
+            case 'hk416':
+                // HK416 - современный, чёрный, с планками
+                for(let y=5; y<=8; y++) {
+                    for(let x=4; x<=12; x++) grid[y][x] = '#2a3a4a'; // ствольная
+                    for(let x=13; x<=19; x++) grid[y][x] = '#1a2a3a'; // ствол
+                }
+                for(let y=8; y<=10; y++) {
+                    for(let x=6; x<=8; x++) grid[y][x] = '#4d6b3a'; // магазин
+                }
+                grid[4][10] = '#d4b87a'; // прицел
+                break;
+
+            case 'scar':
+                // SCAR-L - песочный
+                for(let y=5; y<=9; y++) {
+                    for(let x=4; x<=13; x++) grid[y][x] = '#c9b27c';
+                    for(let x=14; x<=19; x++) grid[y][x] = '#8b5a2b';
+                }
+                break;
+
+            case 'ak12':
+                // АК-12 - чёрный с деталями
+                for(let y=5; y<=9; y++) {
+                    for(let x=4; x<=12; x++) grid[y][x] = '#2a3a2a';
+                }
+                grid[8][6] = '#d4b87a'; // планка
+                break;
+
+            case 'ngsw':
+                // NGSW - футуристичный с подсветкой
+                for(let y=5; y<=9; y++) {
+                    for(let x=4; x<=14; x++) grid[y][x] = '#1e2a2e';
+                }
+                grid[4][8] = '#ff3a3a'; // красный прицел
+                grid[4][9] = '#3a6aea'; // синий дисплей
+                break;
+
+            case 'railgun':
+                // Рельсотрон
+                for(let y=5; y<=8; y++) {
+                    for(let x=4; x<=18; x++) grid[y][x] = '#7a8a9a';
+                }
+                for(let y=4; y<=9; y++) {
+                    grid[y][10] = '#ffaa00'; // энергия
+                    grid[y][11] = '#ffaa00';
+                }
+                break;
+        }
+        return grid;
+    }
+
+    // ========== ПОКАЗ ОРУЖИЯ ==========
+    function showWeapons(era) {
+        const modal = document.getElementById('weaponModal');
+        const title = document.getElementById('modalTitle');
+        const showcase = document.getElementById('weaponShowcase');
+        
+        showcase.innerHTML = '';
+        
+        if (era === 'modern') title.innerHTML = 'СОВРЕМЕННОЕ ОРУЖИЕ (1991-2025)';
+        if (era === 'future') title.innerHTML = 'ОРУЖИЕ БУДУЩЕГО (2025-2035)';
+        if (era === 'coldwar') title.innerHTML = 'ХОЛОДНАЯ ВОЙНА (1965-1991)';
+        
+        const weapons = weaponData[era] || weaponData.modern;
+        
+        weapons.forEach(w => {
+            const display = document.createElement('div');
+            display.className = 'weapon-display';
+            
+            const canvas = document.createElement('div');
+            canvas.className = 'weapon-3d';
+            
+            const grid = generateRealisticWeapon(w.type);
+            const pixelGrid = document.createElement('div');
+            pixelGrid.className = 'weapon-canvas';
+            
+            for(let y=0; y<16; y++) {
+                for(let x=0; x<24; x++) {
+                    const pixel = document.createElement('div');
+                    pixel.className = 'weapon-pixel';
+                    pixel.style.backgroundColor = grid[y][x];
+                    pixelGrid.appendChild(pixel);
+                }
+            }
+            
+            canvas.appendChild(pixelGrid);
+            
+            display.innerHTML = `
+                ${canvas.outerHTML}
+                <div class="item-name">${w.name}</div>
+                <div class="item-era"><i class="fas fa-calendar"></i> ${w.year} | ${w.caliber}</div>
+                <div class="item-desc">${w.desc}</div>
+                <div class="weapon-stats">
+                    <div class="stat-row"><span>УРОН</span><span>${w.damage}</span></div>
+                    <div class="stat-bar"><div class="stat-bar-fill" style="width:${w.damage}%"></div></div>
+                    <div class="stat-row"><span>ТОЧНОСТЬ</span><span>${w.accuracy}</span></div>
+                    <div class="stat-bar"><div class="stat-bar-fill" style="width:${w.accuracy}%"></div></div>
+                </div>
+            `;
+            
+            showcase.appendChild(display);
+        });
+        
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    // ========== MP3 ПЛЕЕР ==========
+    function playMusic() {
+        const url = document.getElementById('musicUrl').value;
+        if (url) {
+            window.open(`https://www.youtube.com/watch?v=${getYoutubeId(url)}`, '_blank');
+        } else {
+            alert('Вставь ссылку на музыку!');
+        }
+    }
+
+    function getYoutubeId(url) {
+        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+        const match = url.match(regExp);
+        return (match && match[2].length === 11) ? match[2] : 'dQw4w9WgXcQ';
+    }
+
+    // ========== ТАЙМЕР ВЫБОРОВ ==========
+    function updateElectionTimer() {
+        const now = new Date();
+        const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        const targetDay = (lastDay === 30) ? 30 : 31;
+        const electionDate = new Date(now.getFullYear(), now.getMonth(), targetDay, 20, 0, 0);
+        
+        if (now > electionDate) {
+            electionDate.setMonth(electionDate.getMonth() + 1);
+        }
+        
+        const diff = electionDate - now;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (86400000)) / (3600000));
+        const minutes = Math.floor((diff % 3600000) / 60000);
+        const seconds = Math.floor((diff % 60000) / 1000);
+        
+        document.getElementById('electionTimer').innerHTML = 
+            `${days} ДНЕЙ ${hours.toString().padStart(2,'0')}:${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+    }
+
+    // ========== МОДАЛЬНЫЕ ОКНА ==========
+    function openModal(type) {
+        const modal = document.getElementById('infoModal');
+        const title = document.getElementById('infoTitle');
+        const content = document.getElementById('infoContent');
+        
+        const info = {
+            quests: {title: 'КОМАНДА /QUEST', text: 'Ежедневные квесты:\n• Убить 10 игроков - 500 монет\n• Собрать 64 алмаза - 800 монет\n• Доставить груз - 1000 монет\n• Участвовать в ивенте - 1500 монет'},
+            bp: {title: 'БОЕВОЙ ПРОПУСК', text: '100 уровней:\n• 1-20: монеты\n• 21-40: скины на оружие\n• 41-60: эксклюзивные шевроны\n• 61-80: редкие ресурсы\n• 81-100: легендарное оружие'},
+            seller: {title: 'ТОРГОВЛЯ С NPC', text: 'Продавай:\n• Алмазы - 50 монет/шт\n• Железо - 10 монет/шт\n• Золото - 30 монет/шт\n• Еда - 5 монет/шт\nЦены меняются каждый день!'},
+            market: {title: 'РЫНОК ИГРОКОВ', text: 'Создавай магазины через /shop. Выставляй любые товары. Налог 5% с продажи. Аукцион каждую субботу.'},
+            services: {title: 'УСЛУГИ', text: 'Зарабатывай талантом:\n• Строитель - от 5000 монет/проект\n• Охранник - 1000 монет/час\n• Наёмник - 2000 монет/заказ\n• Доставщик - 500 монет/доставка'},
+            airdrop: {title: 'ЭЙРДРОП', text: 'Каждый день в случайное время падает контейнер с лутом. Охраняет Талибанский Джаггернаут (200 HP, миниган). Лут: алмазы, легендарное оружие, уникальные скины.'},
+            split: {title: 'СПЛИФФ ТУРНИРЫ', text: 'PvP-арена. Режимы:\n• 1x1 - каждый вечер 20:00\n• 2x2 - вторник/четверг\n• 5x5 - суббота\nПризы: монеты + рейтинг'},
+            convoy: {title: 'ВОЕННЫЙ КОНВОЙ', text: 'Каждые 3 часа идёт конвой с ресурсами. Можно охранять (получить оплату) или напасть (забрать лут). Состав: 2 БТР, 1 танк, 3 грузовика.'},
+            boss: {title: 'БОССЫ 21 ВЕКА', text: 'Расписание:\n• Пн: Полевой командир\n• Вт: Террорист-смертник\n• Ср: Наркобарон\n• Чт: Наёмник\n• Пт: Генерал\n• Сб: Мегабосс\n• Вс: Рейд на базу'},
+            capture: {title: 'ЗАХВАТ ФЛАГА', text: 'Командный ивент. 2 команды по 10 человек. Захватывай флаги, удерживай точки. Победа - 3000 монет каждому участнику.'},
+            election: {title: 'ВЫБОРЫ МЭРА', text: 'Каждый месяц 30-31 числа. Голосуй за партию:\n• Патриоты - военная мощь\n• Либералы - экономика\n• Социалисты - налоги\n• Анархисты - свобода\nПобедитель управляет городом месяц.'}
+        };
